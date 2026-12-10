@@ -1,16 +1,34 @@
-# Yeni Proje için LogSeq Memory Bank Kurulum Kılavuzu
+# Yeni Proje için Miyo & Memory Bank Kurulum Kılavuzu
 
-> Bu belge, `docs/00_startup/` kitini kullanarak **yeni bir projeye** (greenfield) LogSeq 2.0 DB tabanlı Memory Bank + OpenCode ekosistemini nasıl kuracağınızı adım adır açıklar.
+> Bu belge, `docs/00_startup/` kitini kullanarak **yeni bir projeye** (greenfield) **Miyo** tabanlı Memory Bank + OpenCode ekosistemini nasıl kuracağınızı adım adım açıklar.
 
 ---
 
 ## 1. Ön Hazırlıklar (Bir Kere Yapılır)
 
-### 1.1. LogSeq 2.0 Kurulu Olmalı
-- [LogSeq indir](https://logseq.com/) → v2.0+ (DB mimarisi)
-- LogSeq'i açın, bir **graph** oluşturun veya mevcut graph'ınızı kullanın
-- Graph konumu: `~\logseq\graphs\<graph-adi>\` (yerel disk)
-- **Önemli:** LogSeq açıkken MCP çalışır; kapalıyken Markdown fallback kullanılır.
+### 1.1. Miyo Kurulumu ve Yapılandırması
+- [Miyo](https://miyo.md/) masaüstü uygulamasını indirin ve **bir kez çalıştırın** (ilk açılış `miyo` CLI'ını kurar).
+- Miyo, notlarınızı, belgelerinizi ve kaydedilmiş yapay zeka sohbetlerinizi **yerel olarak** indexler; `miyo` CLI ile sorgulayıp okursunuz.
+
+**Miyo CLI çağrısı (tam yol — PATH'e güvenmeyin):**
+
+| Ortam | Çağrı |
+|-------|-------|
+| Windows PowerShell | `& "$env:LOCALAPPDATA\Miyo\bin\miyo\miyo.exe"` |
+| Windows cmd | `"%LOCALAPPDATA%\Miyo\bin\miyo\miyo.exe"` |
+| macOS / Linux | `~/.miyo/bin/miyo` |
+
+**Yapılandırma (projenizin Memory Bank'ını Miyo'ya tanıtmak):**
+1. Miyo uygulamasını açın → **klasör ekle**.
+2. Projenizin kök klasörünü (veya en az `.project-docs/` klasörünü) izlenecek klasör olarak ekleyin.
+3. İndeksin tamamlandığını `miyo folders` ile doğrulayın (`indexed_files` = `total_files` olmalı).
+
+**Doğrulama:**
+```bash
+miyo folders        # kayıtlı klasörleri ve indeks durumunu listeler
+miyo files          # indekslenen dosyaları listeler
+```
+> "Cannot connect to Miyo service" hatası → Miyo uygulaması açık değil demektir; uygulamayı açın. Bu, "kullanıcının notu yok" anlamına **gelmez**.
 
 ### 1.2. OpenCode Kurulu Olmalı
 ```bash
@@ -28,15 +46,7 @@ git init
 
 ## 2. Kit Dosyalarını Kopyalama
 
-ValuraWeb'den `docs/00_startup/` klasörünü **yeni projenizin köküne** kopyalayın:
-
-```bash
-# ValuraWeb klonundaysanız:
-cp -r /path/to/ValuraWeb/docs/00_startup ./00_startup
-
-# Veya GitHub'dan indirip açtıysanız:
-# 00_startup/ klasörü proje kökünde olmalı
-```
+`00_startup/` klasörünü **yeni projenizin köküne** kopyalayın.
 
 **Kopyalanacak yapı:**
 ```
@@ -62,7 +72,7 @@ yeni-proje/
 
 ## 3. Kurulumu Başlatma (OpenCode Oturumunda)
 
-### 3.1. OpenCode'i Proje Kökünde Açın
+### 3.1. OpenCode'u Proje Kökünde Açın
 ```bash
 cd yeni-proje
 opencode
@@ -76,8 +86,6 @@ OpenCode sohbet penceresine **`00_startup/startup.md` dosyasının tamamını ya
 ---
 
 ## 4. AI Sizden İsteyeceği Bilgiler (Hazır Olun)
-
-Kurulum sırasında AI şu bilgileri soracak — önceden hazırlayın:
 
 | Bilgi | Örnek |
 |---------|-------|
@@ -111,12 +119,12 @@ AI bir checklist sunar. **Zorunlular** her zaman kurulu; opsiyonelleri işaretle
 |-------|----------|------|
 | `core-directory` | `.project-docs/` klasör yapısı | ✅ Zorunlu |
 | `core-agents` | Kök `AGENTS.md` | ✅ Zorunlu |
-| `core-memory-bank` | 7 Memory Bank dosyası (Markdown export) | ✅ Zorunlu |
+| `core-memory-bank` | 7 Memory Bank dosyası (Markdown) | ✅ Zorunlu |
 | `core-rules` | `memory-bank.md` kural dosyası | ✅ Zorunlu |
 | `workflow-methodology` | Oturum bazlı faz metodolojisi | ✅ Önerilir |
 | `ai-prompts-infra` | İstekler listesi şablonu + görev klasörü | ✅ Önerilir |
 | `plugin-orchestrator` | `oh-my-opencode-slim` (specialist lanes) | ✅ Önerilir |
-| `mcp-logseq` | **LogSeq MCP** (Memory Bank canlı katmanı) | ✅ **LogSeq kullanıyorsanız Evet** |
+| `miyo-integration` | **Miyo** (Memory Bank okuma / indeksleme) | ✅ **Önerilir** |
 | `skill-frontend-design` | Görsel tasarım skill'i | İsterseniz |
 | `skill-superpowers` | Web clone, visual verdict, TDD vb. | İsterseniz |
 | `mcp-radzen` | Radzen Blazor Studio MCP | Blazor ise |
@@ -131,30 +139,27 @@ Seçtiğiniz modüller için:
 - Skill klasörleri `.opencode/skills/` altına kopyalanır
 - MCP konfigürasyonu `.opencode/opencode.json`'a yazılır
 
-### Adım 6 — Memory Bank Dosyaları Üretilir (Markdown Export)
-7 şablon (`templates/*.template.md`) doldurularak `.project-docs/20_memory-bank/` altına yazılır:
+### Adım 6 — Memory Bank Dosyaları Üretilir
+7 şablon (`templates/*.template.md`) doldurularak `.project-docs/20_memory-bank/` altına **doğrudan Markdown (.md) dosyaları** olarak yazılır:
 - `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md`, `progress.md`
 
-### Adım 6b — LogSeq Entegrasyonu (mcp-logseq Seçildiyse)
-**LogSeq AÇIK OLMALI.** AI şunları yapar:
-1. `#project`, `#memory-bank` ve doküman etiketlerini Tag Class olarak doğrular
-2. Proje sayfasını oluşturur ve `#project` ile etiketler
-3. `[[Memory Bank]]` altında `<ProjeAdı>` bloğunu oluşturur (`#memory-bank` + `Project Name`)
-4. 6 doküman bloğunu ekler (her biri ilgili etiketle + `Project Name` ile projeye bağlı)
-5. Markdown içeriklerini bu bloklara aktarır
+### Adım 6b — Miyo İndeks Kaydı (miyo-integration Seçildiyse)
+1. Miyo'nun projenizi (veya `.project-docs/` klasörünü) izleyen klasör olarak ekleyin (bkz. §1.1).
+2. İndeksin tamamlandığını `miyo folders` ile doğrulayın.
+3. `miyo search "<ProjeAdı>"` ile Memory Bank dosyalarının indekslendiğini teyit edin.
 
-> **Not:** Bu adım LogSeq açıkken çalışır. Kapalıysa sadece Markdown dosyaları üretilir (fallback).
+> **Not:** Bu adım bir kez yapılır; sonrasında `.md` dosyalarına yapılan her yazım Miyo'nun izlediği klasöre düşer ve bir sonraki taramada indekslenir.
 
 ### Adım 7 — `AGENTS.md` Üretilir
 Kök dizine `AGENTS.md` yazılır. İçerisinde:
-- Metodoloji + Memory Bank protokolü (MCP + fallback)
+- Metodoloji + Memory Bank protokolü (Miyo ile okuma, `.md` ile yazma)
 - Proje bilgileri (Adım 1'de toplananlar)
 - Proje amacı/yöntemi
 
 ### Adım 8 — Doğrulama ve Özet
 AI kurulum raporu verir:
 - Ne kuruldu, hangi sürümler
-- LogSeq `[[Memory Bank]]` yapısı
+- `.project-docs/20_memory-bank/` dosyaları ve Miyo indeks durumu
 - `00_startup/` kitini saklamak mı silmek mi? (Öneri: saklayın)
 
 ---
@@ -174,7 +179,7 @@ yeni-proje/
 │   │   └── 00_SessionBasedWorkflow_Methodology.md
 │   ├── 10_rules/
 │   │   └── memory-bank.md
-│   ├── 20_memory-bank/                    # Markdown export (fallback + git)
+│   ├── 20_memory-bank/                    # Memory Bank (.md — Miyo indeksler)
 │   │   ├── projectbrief.md
 │   │   ├── productContext.md
 │   │   ├── systemPatterns.md
@@ -189,18 +194,18 @@ yeni-proje/
 └── (proje kodunuz)
 ```
 
-### LogSeq Graph'ta (Canlı Katman)
+### Miyo İndexinde (Canlı Hafıza)
 ```
-[[Memory Bank]]
-└── <ProjeAdı>  (#memory-bank)
-     ├── Project Brief    (#project-brief)
-     ├── Product Context  (#product-context)
-     ├── System Patterns  (#system-patterns)
-     ├── Tech Context     (#tech-context)
-     ├── Active Context   (#active-context)
-     └── Progress         (#progress)
+Miyo (izlenen klasör: <proje-kökü> / .project-docs/)
+└── 20_memory-bank/
+     ├── projectbrief.md
+     ├── productContext.md
+     ├── systemPatterns.md
+     ├── techContext.md
+     ├── activeContext.md
+     └── progress.md
 ```
-Her doküman bloğu ilgili etiketle işaretli ve `Project Name` özelliğiyle `#project` etiketli proje sayfasına bağlıdır.
+`miyo search` ile bu dosyalar anlamsal (semantic) olarak sorgulanabilir.
 
 ---
 
@@ -209,17 +214,17 @@ Her doküman bloğu ilgili etiketle işaretli ve `Project Name` özelliğiyle `#
 ### Yeni Oturum Başladığında
 1. OpenCode açın
 2. AI otomatik `AGENTS.md` okur
-3. **Memory Bank okuma:**
-   - **LogSeq açıksa:** AI MCP ile `get_page_content` + `get_page_backlinks` kullanır (grafik sorgusu, backlink keşfi)
-   - **LogSeq kapalıysa:** `.project-docs/20_memory-bank/` Markdown dosyalarını okur
+3. **Memory Bank okuma (Miyo skilleri):**
+   - `miyo search "<sorgu>"` — Memory Bank ve notlarda anlamsal arama
+   - `miyo files` — indekslenen dosyaları listeleme
+   - `.project-docs/20_memory-bank/` altındaki `.md` dosyaları doğrudan okunabilir
 
 ### İş Bitiminde (Memory Bank Güncelleme)
-1. AI değişiklikleri **MCP ile LogSeq DB'ye** yazar (`update_block` / `create_block`)
-2. **Siz** LogSeq'ten **Markdown export** alırsınız: `Dosya > Export > Markdown` (veya `Ctrl+E`)
-3. Export edilen dosyaları `.project-docs/20_memory-bank/` içine atarsınız
-4. `git add . && git commit -m "Memory Bank sync: <açıklama>"`
+1. AI değişiklikleri **doğrudan `.md` dosyalarına** yazar: `.project-docs/20_memory-bank/activeContext.md`, `progress.md`, vb.
+2. `git add . && git commit -m "Memory Bank: <açıklama>"`
+3. **Miyo indeksi güncellenir:** `.md` dosyaları Miyo'nun izlediği klasörde olduğu için bir sonraki taramada indekslenir (doğrulama: `miyo folders`).
 
-> **Hatırlatma:** Otomasyon (git hook) ileride eklenebilir — bkz. `resources/memory-bank.md` §6.
+> **Özet:** Okuma → Miyo (`miyo search`/`miyo files`). Yazma → doğrudan `.md`. Senkron → Miyo indeksi (otomatik tarama).
 
 ---
 
@@ -227,10 +232,10 @@ Her doküman bloğu ilgili etiketle işaretli ve `Project Name` özelliğiyle `#
 
 | Sorun | Çözüm |
 |-------|-------|
-| `mcp-logseq` çalışmıyor | LogSeq masaüstü uygulaması **açık** olmalı. Port (genelde 12315) erişilebilir olmalı. |
-| LogSeq graph bulunamıyor | `.opencode/opencode.json` içindeki `mcp-logseq` konfigürasyonunda `graph` adının doğru olduğundan emin olun. |
-| MCP timeout | LogSeq DB'si büyükse ilk sorguda yavaş olabilir. Tekrar deneyin. |
-| Markdown export eski | Export'ı manuel yapmayı unutmayın. `git diff .project-docs/20_memory-bank/` ile kontrol edin. |
+| `miyo` komutu bulunamadı | Miyo uygulamasını bir kez çalıştırın; tam yol ile çağırın (bkz. §1.1). |
+| "Cannot connect to Miyo service" | Miyo masaüstü uygulaması **açık** olmalı. |
+| Miyo'da proje dosyaları görünmüyor | Klasörün Miyo'ya eklendiğini ve indeksin tamamlandığını `miyo folders` ile kontrol edin. |
+| İndeks güncel değil | `.md` dosyaları izlenen klasörde; Miyo'nun bir sonraki taraması indeksi günceller. `miyo folders` ile `indexed_files`/`total_files` karşılaştırın. |
 
 ---
 
@@ -241,9 +246,9 @@ Her doküman bloğu ilgili etiketle işaretli ve `Project Name` özelliğiyle `#
 mkdir yeni-proje && cd yeni-proje && git init
 
 # 2. Kit kopyala
-cp -r /path/to/ValuraWeb/docs/00_startup ./00_startup
+cp -r /path/to/YAMBOLD ./00_startup
 
-# 3. LogSeq'i aç (graph seçili olsun)
+# 3. Miyo'yu aç (klasör olarak projeyi ekle)
 
 # 4. OpenCode başlat
 opencode
@@ -252,8 +257,9 @@ opencode
 # 6. Sorduğu bilgileri ver, modül seç, bekle
 
 # 7. Bittiğinde:
-#    - LogSeq'te [[Memory Bank]] altındaki <ProjeAdı> bloğunu kontrol et
-#    - .project-docs/20_memory-bank/ git commit et
+#    - .project-docs/20_memory-bank/ .md dosyalarını kontrol et
+#    - miyo folders ile indeksi doğrula
+#    - git commit et
 ```
 
 ---
@@ -266,17 +272,18 @@ Kurulum bittikten sonra `00_startup/` klasörünü:
 
 ---
 
-## Ek: LogSeq Export Nasıl Alınır?
+## Ek: Miyo İndex Güncelleme
 
-1. LogSeq açın, graph seçili olsun
-2. `Dosya` > `Export` > `Markdown files`
-3. Çıktı klasörü: `.project-docs/20_memory-bank/` (veya istediğiniz yer)
-4. Dosyaları taşıyın/kopyalayın → `git add && git commit`
+Memory Bank `.md` dosyalarına yazıldıktan sonra Miyo indeksinin güncel kalması gerekir:
 
-> LogSeq 2.0'da export, DB'den güncel Markdown üretir. Bu dosyalar **sadece yedek/fallback** için git'te durur; canlı kaynak LogSeq DB'sidir.
+1. `.md` dosyaları, Miyo'nun izlediği klasörün içindeyse (bkz. §1.1) Miyo bunları **otomatik** tarar ve indeksler.
+2. İndeks durumunu doğrulamak için: `miyo folders` → `indexed_files` = `total_files` olmalı.
+3. Arama ile teyit: `miyo search "<ProjeAdı>"` → `.project-docs/20_memory-bank/*.md` sonuçlarda görünmeli.
+
+> İndex, **canlı kaynaktır**; `.md` dosyaları ise **yazılan kalıcı içeriktir**. Okuma Miyo üzerinden, yazma `.md` üzerinden yapılır.
 
 ---
 
-**Hazırlayan:** ValuraWeb ekibi — `docs/00_startup/` kiti  
-**Tarih:** 2026-10-28  
-**Sürüm:** 1.0
+**Hazırlayan:** YAMBOLD kiti  
+**Tarih:** 2026-12-10  
+**Sürüm:** 1.1 (LogSeq → Miyo geçişi)

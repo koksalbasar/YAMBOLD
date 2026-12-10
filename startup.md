@@ -130,23 +130,19 @@ Seçilen üçüncü taraf modüller için `00_startup/third-party-manifest.md` d
 - `{{...}}` yer tutucularını gerçek değerlerle değiştir.
 - Bilinmeyen / projede henüz olmayan alanları "henüz tanımlanmadı" veya makul bir iskelet ile bırak; uydurma.
 - Dosya adları: şablon adından `.template` çıkar (ör. `projectbrief.template.md` → `projectbrief.md`).
-- Not: Bu Markdown dosyaları, LogSeq DB'nin **export** çıktısıyla aynı formattadır; git yedeği + fallback olarak hizmet eder.
+- Not: Bu Markdown dosyaları kalıcı içeriktir; Miyo bunları indeksler ve Memory Bank okuma bu indeks üzerinden yapılır.
 
 ---
 
-### Adım 6b — LogSeq Entegrasyonu (Memory Bank canlı katmanı)
+### Adım 6b — Miyo İndeks Kaydı (Memory Bank hafızası)
 
-`mcp-logseq` modülü seçildiyse (LogSeq 2.0 DB tabanlı Memory Bank için):
+`miyo-integration` modülü seçildiyse:
 
-1. `#project`, `#memory-bank` ve doküman etiketlerinin (`#project-brief`, `#product-context`, `#system-patterns`, `#tech-context`, `#active-context`, `#progress`) **Tag Class** olarak tanımlı olduğunu doğrula (Root'u extend eder, `Project Name` özelliğini taşır).
-2. Proje sayfasını oluştur ve `#project` etiketiyle işaretle.
-3. `[[Memory Bank]]` sayfasında `<ProjeAdı>` bloğunu oluştur; `#memory-bank` etiketi + `Project Name = <ProjeAdı>` özelliğini ekle.
-4. Bu bloğun altına 6 doküman bloğunu ekle; her birini ilgili etiketle işaretle ve `Project Name` özelliğini proje sayfasına bağla.
-5. Adım 6'daki Markdown içeriklerini bu bloklara aktar.
-6. `.opencode/opencode.json` içinde `mcp-logseq` konfigürasyonunu doğrula (manifest §3.2).
-7. **MCP Erişilebilirlik Doğrulaması (zorunlu):** `mcp-logseq`'ün gerçekten çalıştığını **araç çağrısıyla** doğrula (ör. `[[Memory Bank]]` blok ağacını çek). Çalışmıyorsa fallback modu aktif kabul edilir ve `activeContext.md`'de "Kaynak: Fallback (.md) — doğrulama: <araç adı> mevcut değil/başarısız" olarak beyan edilir. Kullanıcı/progress "tamamlandı" ifadesi MCP doğrulamasının yerini tutmaz.
+1. Miyo'nun projenizi (veya `.project-docs/` klasörünü) **izleyen klasör olarak ekleyin** (Miyo uygulaması → klasör ekle; bkz. `how-to.md` §1.1).
+2. İndeksin tamamlandığını `miyo folders` ile doğrulayın (`indexed_files` = `total_files`).
+3. `miyo search "<ProjeAdı>"` ile Adım 6'da üretilen `.md` dosyalarının indekslendiğini teyit edin.
 
-> **Çift mod:** AI, LogSeq açıkken MCP ile (birincil), kapalıyken `.project-docs/20_memory-bank/` Markdown dosyalarıyla (fallback) Memory Bank'a erişir. Senkronizasyon: **elle** (export → git commit). Otomasyon (git hook) ileride değerlendirilecek — bkz. `resources/memory-bank.md` §6.
+> **Çift katman:** Okuma **Miyo üzerinden** (`miyo search` / `miyo files`) yapılır; yazma **doğrudan** `.project-docs/20_memory-bank/` `.md` dosyalarına yapılır. İş bitiminde `.md` dosyaları güncellenir; Miyo indeksi izlenen klasörde bir sonraki taramada otomatik yenilenir (doğrulama: `miyo folders`).
 
 ---
 
@@ -170,7 +166,7 @@ Kurulumu doğrula ve özet çıkar:
 2. Memory Bank core dosyaları üretildi mi? (6 dosya)
 3. `AGENTS.md` kökte var mı?
 4. Seçilen üçüncü taraf varlıklar kuruldu mu? (versiyonlarıyla listele)
-5. **MCP Erişilebilirlik Doğrulaması:** Seçilen MCP sunucuları (özellikle `mcp-logseq`) **araç çağrısıyla** doğrulandı mı? Doğrulanamayanlar "doğrulanamadı — fallback" olarak işaretlendi mi?
+5. **Miyo İndeks Doğrulaması:** (miyo-integration seçildiyse) Miyo indeksi `.project-docs/20_memory-bank/` dosyalarını içeriyor mu? (`miyo folders` / `miyo search` ile doğrula.)
 6. `00_startup/` kitinin akıbeti: kullanıcıya sor — **sakla** (arşiv) mı, **sil** mi?
 
 Kullanıcıya kısa bir **kurulum raporu** göster: ne kuruldu, hangi sürümler, hangi modüller seçildi, hangi çakışmalar nasıl çözüldü, hangi MCP'ler doğrulandı/doğrulanamadı.
@@ -183,8 +179,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 
 - [ ] `.project-docs/` kanonik yapısı kuruldu.
 - [ ] Memory Bank 6 core dosyası `.project-docs/20_memory-bank/` altında mevcut.
-- [ ] (mcp-logseq seçildiyse) `[[Memory Bank]]` hub'ında `<ProjeAdı>` bloğu (`#memory-bank`) + 6 doküman bloğu oluşturuldu.
-- [ ] (mcp-logseq seçildiyse) MCP erişilebilirliği **araç çağrısıyla** doğrulandı; doğrulanamadıysa fallback modu beyan edildi (`activeContext.md` Kaynak alanı).
+- [ ] (miyo-integration seçildiyse) `.project-docs/20_memory-bank/` klasörü Miyo'ya eklendi ve indekslendi (`miyo folders` ile doğrulandı).
 - [ ] Kökte `AGENTS.md` mevcut ve proje bilgilerini içeriyor.
 - [ ] `.opencode/opencode.json` `instructions` referansı doğru.
 - [ ] Seçilen üçüncü taraf modüller en güncel sürümle kuruldu.
@@ -249,7 +244,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 |-------|----------|
 | `core-directory` | `.project-docs/` kanonik dizin yapısı |
 | `core-agents` | Kökte `AGENTS.md` |
-| `core-memory-bank` | `.project-docs/20_memory-bank/` 6 core dosyası (şablonlardan; LogSeq DB canlı katman + Markdown export yedeği) |
+| `core-memory-bank` | `.project-docs/20_memory-bank/` 6 core dosyası (şablonlardan; `.md` doğrudan yazılır, Miyo indeksler) |
 | `core-rules` | `.project-docs/10_rules/memory-bank.md` |
 
 ### Opsiyonel — kullanıcı seçer
@@ -262,7 +257,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 | `skill-frontend-design` | `frontend-design` skill'i | manifest §2.1 |
 | `skill-superpowers` | `web-clone`, `visual-verdict` ve seçilen diğer superpowers skill'leri | manifest §2.2 |
 | `mcp-radzen` | Radzen Blazor Studio MCP | manifest §3.1 |
-| `mcp-logseq` | LogSeq MCP (Memory Bank'ın canlı sorgu/yazma katmanı) | manifest §3.2 |
+| `miyo-integration` | Miyo (Memory Bank okuma / indeksleme) | `resources/memory-bank.md` + `how-to.md` §1.1 |
 | `mcp-stitch` | Stitch MCP | manifest §3.3 |
 
 > `skill-superpowers` modülü seçildiğinde, superpowers'ın tüm skill'lerini değil; kullanıcıya **hangilerini** istediğini ayrıca sor (`web-clone`, `visual-verdict`, `test-driven-development`, vb.).

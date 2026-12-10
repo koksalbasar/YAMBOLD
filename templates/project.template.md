@@ -1,6 +1,6 @@
 # Project Intelligence — {{PROJE_ADI}}
 
-> **LogSeq:** Bu dosya bir LogSeq page'ine karşılık gelir. Sayfa başına properties ekle (JSON: `tags: ["<konu>"], status: "active", project: "<PROJE_ADI>"`); ilgili kavramlara ve `[[MemoryBank]]` hub sayfasına `[[wikilink]]` ver.
+> **Memory Bank:** `.project-docs/20_memory-bank/` altında yaşar; Miyo indeksler ve `miyo search` ile sorgulanır.
 
 ## Project Insights
 

@@ -70,25 +70,17 @@
   ```
 - **Kurulum notu:** Resmî paket adı ve komut kurulum anında `npm view @radzen/mcp-server` veya Radzen dokümantasyonundan doğrulanır.
 
-### 3.2. LogSeq MCP
-- **Açıklama:** LogSeq graph'ına sayfa/blok okuma-yazma (bilgi tabanı entegrasyonu).
-- **Kaynak:** LogSeq MCP topluluk eklentisi. Kurulum anında doğrulanır.
-- **Örnek MCP Konfigürasyonu (`.opencode/opencode.json`'a eklenecek):**
-  ```json
-  {
-    "mcp": {
-      "logseq": {
-        "command": "npx",
-        "args": ["-y", "mcp-logseq"],
-        "env": {
-          "LOGSEQ_GRAPH_NAME": "<GraphAdı>",
-          "LOGSEQ_API_TOKEN": ""
-        }
-      }
-    }
-  }
-  ```
-- **Kurulum notu:** LogSeq masaüstü uygulaması açıkken çalışır (genelde port 12315). `LOGSEQ_GRAPH_NAME` kullanıcının graph'ına göre ayarlanır. Token gerekiyorsa LogSeq ayarlarından alınır.
+### 3.2. Miyo (Memory Bank okuma / indeksleme)
+- **Açıklama:** Miyo, notları/belgeleri yerel olarak indexler ve `miyo` CLI ile anlamsal (semantic) arama sunar. Memory Bank'a **okuma** erişimi bu yolla yapılır; **yazma** doğrudan `.md` dosyalarına yapılır.
+- **Kaynak:** https://miyo.md/ (masaüstü uygulama; `miyo` CLI ilk açılışta kurulur).
+- **Kurulum:** Miyo masaüstü uygulamasını indirin ve bir kez çalıştırın. Ayrı bir MCP konfigürasyonu **gerektirmez**.
+- **CLI çağrısı (tam yol):**
+  - Windows PowerShell: `& "$env:LOCALAPPDATA\Miyo\bin\miyo\miyo.exe"`
+  - Windows cmd: `"%LOCALAPPDATA%\Miyo\bin\miyo\miyo.exe"`
+  - macOS / Linux: `~/.miyo/bin/miyo`
+- **Yapılandırma:** Miyo uygulamasında projenizin kök klasörünü (veya `.project-docs/`) izlenecek klasör olarak ekleyin. `miyo folders` ile indeks durumunu doğrulayın.
+- **Kullanım:** `miyo search <sorgu>`, `miyo files`, `miyo folders`.
+- **Kurulum notu:** Miyo masaüstü uygulaması açıkken servis çalışır. "Cannot connect to Miyo service" hatası uygulamanın kapalı olduğunu gösterir. İkinci bir MCP bloğuna gerek yoktur.
 
 ### 3.3. Stitch MCP
 - **Açıklama:** Tasarım-dan-koda (design-to-code) çalışması; design system / ekran oluşturma.

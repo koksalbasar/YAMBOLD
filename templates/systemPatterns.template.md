@@ -1,6 +1,6 @@
 # System Patterns
 
-> **LogSeq (2.0 DB):** Bu dosya, `[[Memory Bank]]` sayfasındaki **<PROJE_ADI>** bloğunun (`#memory-bank`) alt bloğu olan **System Patterns** bloğunun (`#system-patterns`) Markdown export karşılığıdır. Blok, `Project Name` özelliğiyle `#project` etiketli proje sayfasına bağlanır.
+> **Memory Bank:** `.project-docs/20_memory-bank/` altında yaşar; Miyo indeksler ve `miyo search` ile sorgulanır.
 
 ## Architecture Overview
 

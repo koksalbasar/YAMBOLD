@@ -10,12 +10,12 @@ Bu depo, **herhangi bir yeni (veya mevcut) projeye** şunları tek seferde kurma
 
 | Bileşen | Ne Yapar |
 |---------|----------|
-| **Memory Bank** | 7 core dosya (`projectbrief`, `productContext`, `systemPatterns`, `techContext`, `activeContext`, `progress`, `project`) — LogSeq 2.0 DB canlı katmanı + Markdown export yedeği |
+| **Memory Bank** | 7 core dosya (`projectbrief`, `productContext`, `systemPatterns`, `techContext`, `activeContext`, `progress`, `project`) — `.md` dosyaları (Miyo indeksler) |
 | **Oturum Bazlı Faz Yönetimi** | Görev → Faz → Checkpoint → Completed döngüsü; her oturum kendi bağlamını taşır |
 | **AGENTS.md** | OpenCode oturum başında okuyacağı ana talimat (metodoloji + Memory Bank protokolü) |
 | **Specialist Lanes (oh-my-opencode-slim)** | `@Slim-Orchestrator`, `@Slim-Explorer`, `@Slim-Fixer`, `@Slim-Designer`, `@Slim-Oracle`, `@Slim-Librarian` |
 | **Skills** | `frontend-design`, `superpowers` (web-clone, visual-verdict, TDD, vb.) |
-| **MCP Entegrasyonları** | `mcp-logseq` (Memory Bank canlı katmanı), `mcp-radzen` (Blazor), `mcp-stitch` (design-to-code) |
+| **Hafıza / Entegrasyonlar** | **Miyo** (Memory Bank okuma + indeks), `mcp-radzen` (Blazor), `mcp-stitch` (design-to-code) |
 
 ---
 
@@ -34,7 +34,7 @@ mkdir yeni-proje && cd yeni-proje && git init
 # 2. Bu depoyu klonla (veya 00_startup/ klasörünü kopyala)
 git clone https://github.com/koksalbasar/YAMBOLD.git 00_startup
 
-# 3. LogSeq'i aç (graph seçili olsun) — mcp-logseq kullanacaksanız
+# 3. Miyo'yu aç (proje klasörünü Miyo'ya ekle)
 
 # 4. OpenCode başlat
 opencode
@@ -48,7 +48,7 @@ opencode
 #    Kurulum otomatik tamamlanır.
 
 # 7. Bittiğinde:
-#    - LogSeq'te projenin MemoryBank sayfalarını (`project::` / `parent::` ilişkili) kontrol edin
+#    - .project-docs/20_memory-bank/ dosyalarını kontrol edin; `miyo folders` ile indeksi doğrulayın
 #    - .project-docs/20_memory_bank/ git commit edin
 ```
 
@@ -85,7 +85,7 @@ YAMBOLD/
 |-------|----------|
 | `core-directory` | `.project-docs/` kanonik dizin yapısı |
 | `core-agents` | Kök `AGENTS.md` |
-| `core-memory-bank` | 7 Memory Bank dosyası (Markdown export) |
+| `core-memory-bank` | 7 Memory Bank dosyası (`.md` — Miyo indeksler) |
 | `core-rules` | `memory-bank.md` kural dosyası |
 
 ### Opsiyonel — Kullanıcı Seçer
@@ -94,7 +94,7 @@ YAMBOLD/
 | `workflow-methodology` | Oturum bazlı faz metodolojisi | ✅ Önerilir |
 | `ai-prompts-infra` | İstekler listesi + görev klasörü | ✅ Önerilir |
 | `plugin-orchestrator` | `oh-my-opencode-slim` (specialist lanes) | ✅ Önerilir |
-| `mcp-logseq` | **LogSeq MCP** (canlı Memory Bank) | LogSeq kullanıyorsanız |
+| `miyo-integration` | **Miyo** (Memory Bank okuma / indeksleme) | ✅ Önerilir |
 | `skill-frontend-design` | Görsel tasarım skill'i | Frontend varsa |
 | `skill-superpowers` | Web clone, visual verdict, TDD, vb. | İsterseniz |
 | `mcp-radzen` | Radzen Blazor Studio MCP | Blazor projelerde |
@@ -109,7 +109,7 @@ YAMBOLD/
 | **oh-my-opencode-slim** | https://github.com/alvinunreal/oh-my-opencode-slim |
 | **anthropics/skills (frontend-design)** | https://github.com/anthropics/skills |
 | **obra/superpowers** | https://github.com/obra/superpowers |
-| **LogSeq MCP** | LogSeq topluluk eklentisi |
+| **Miyo** | https://miyo.md/ |
 | **Radzen MCP** | https://www.radzen.com/ |
 | **Stitch MCP** | https://stitch.so/ |
 
@@ -129,7 +129,7 @@ yeni-proje/
 │   │   └── 00_SessionBasedWorkflow_Methodology.md
 │   ├── 10_rules/
 │   │   └── memory-bank.md
-│   ├── 20_memory-bank/                    # Markdown export (fallback + git)
+│   ├── 20_memory-bank/                    # Memory Bank (.md — Miyo indeksler)
 │   │   ├── projectbrief.md
 │   │   ├── productContext.md
 │   │   ├── systemPatterns.md
@@ -145,18 +145,19 @@ yeni-proje/
 └── (proje kodunuz)
 ```
 
-**LogSeq Graph'ta (canlı katman, mcp-logseq seçildiyse):**
+**Miyo İndexinde (miyo-integration seçildiyse):**
 ```
-MemoryBank (hub page)
-├── projectbrief
-├── productContext
-├── systemPatterns
-├── techContext
-├── activeContext
-├── progress
-└── project
+Miyo (izlenen klasör: <proje-kökü>/.project-docs/)
+└── 20_memory-bank/
+     ├── projectbrief.md
+     ├── productContext.md
+     ├── systemPatterns.md
+     ├── techContext.md
+     ├── activeContext.md
+     ├── progress.md
+     └── project.md
 ```
-Tümü `[[wikilink]]` ile bağlı, **properties** (`project:: [[ProjeAdı]]`, `parent:: [[MemoryBank]]`) ile etiketlenmiş.
+`miyo search` ile bu dosyalar anlamsal (semantic) olarak sorgulanabilir.
 
 ---
 
@@ -165,22 +166,22 @@ Tümü `[[wikilink]]` ile bağlı, **properties** (`project:: [[ProjeAdı]]`, `p
 ### Yeni Oturum Başladığında
 1. `opencode` açın
 2. AI otomatik `AGENTS.md` okur
-3. **Memory Bank okuma:**
-   - **LogSeq açıksa:** MCP ile grafik sorgusu + backlink keşfi
-   - **LogSeq kapalıysa:** `.project-docs/20_memory-bank/` Markdown dosyaları
+3. **Memory Bank okuma (Miyo):**
+   - `miyo search "<sorgu>"` — anlamsal (semantic) arama
+   - `miyo files` — indekslenen dosyaları listeleme
+   - `.project-docs/20_memory-bank/` `.md` dosyaları doğrudan okunabilir
 
 ### İş Bitiminde (Memory Bank Güncelleme)
-1. AI değişiklikleri **MCP ile LogSeq DB'ye** yazar
-2. **Siz** LogSeq'ten **Markdown export** alırsınız (`Dosya > Export > Markdown` / `Ctrl+E`)
-3. Export edilen dosyaları `.project-docs/20_memory-bank/` içine atarsınız
-4. `git add . && git commit -m "MemoryBank sync: <açıklama>"`
+1. AI değişiklikleri **doğrudan `.md` dosyalarına** yazar (`.project-docs/20_memory-bank/`)
+2. `git add . && git commit -m "MemoryBank: <açıklama>"`
+3. **Miyo indeksi güncellenir** — dosyalar izlenen klasörde olduğu için Miyo bir sonraki taramada indeksler (`miyo folders` ile doğrula)
 
 ---
 
 ## ⚠️ Önemli Notlar
 
 - **Sürümler sabit değil:** `third-party-manifest.md` içindeki `last-known-version` alanları yalnızca referanstır. Her kurulumda **en güncel sürüm** kaynaktan çekilir.
-- **LogSeq açık olmalı:** `mcp-logseq` çalışması için LogSeq masaüstü uygulaması açık olmalıdır (port 12315).
+- **Miyo açık olmalı:** `miyo search` çalışması için Miyo masaüstü uygulaması açık olmalıdır.
 - **Kitin akıbeti:** Kurulum bittikten sonra `00_startup/` klasörünü saklayın (gelecek projelerde tekrar kullanırsınız) veya silin.
 
 ---
