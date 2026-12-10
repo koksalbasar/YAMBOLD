@@ -107,6 +107,8 @@ Adım 7  CHECKPOINT.md → COMPLETED.md (final durum)
 Her yeni oturum başlangıcında Orchestrator aşağıdaki kontrolü yapar:
 
 ### 4.1. Kontrol
+- **MCP Erişilebilirlik Kontrolü (zorunlu):** Oturum başında mevcut araç kataloğunda `mcp-logseq` mevcut mu ve başarılı bir çağrı döndürüyor mu kontrol et. Mevcut değilse veya başarısızsa → fallback modu aktif; bu durum `activeContext.md`'ye "Kaynak: Fallback (.md) — doğrulama: <araç adı> mevcut değil/başarısız" olarak yazılır. Kullanıcı/progress "tamamlandı" dese bile MCP ancak araç çağrısıyla doğrulanmışsa birincil kaynak olarak kullanılır.
+- **Kaynak Beyanı (zorunlu):** Oturum başında `activeContext.md`'de `Kaynak: [LogSeq MCP | Fallback (.md)] — doğrulama: <araç adı + çağrı sonucu>` alanı güncel tutulur.
 - Talimat klasörü (`.project-docs/30_ai-prompts/`) altındaki **her iş klasörünü** kontrol et.
 - Klasör içinde `COMPLETED.md` **yoksa** → iş **yarım kalmıştır / devam etmektedir**.
 - Klasör içinde `COMPLETED.md` **varsa** → iş **tamamlanmıştır**.

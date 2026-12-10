@@ -1,6 +1,6 @@
-# Yeni Proje için LogSeq MemoryBank Kurulum Kılavuzu
+# Yeni Proje için LogSeq Memory Bank Kurulum Kılavuzu
 
-> Bu belge, `docs/00_startup/` kitini kullanarak **yeni bir projeye** (greenfield) LogSeq 2.0 DB tabanlı MemoryBank + OpenCode ekosistemini nasıl kuracağınızı adım adır açıklar.
+> Bu belge, `docs/00_startup/` kitini kullanarak **yeni bir projeye** (greenfield) LogSeq 2.0 DB tabanlı Memory Bank + OpenCode ekosistemini nasıl kuracağınızı adım adır açıklar.
 
 ---
 
@@ -55,8 +55,7 @@ yeni-proje/
 │       ├── systemPatterns.template.md
 │       ├── techContext.template.md
 │       ├── activeContext.template.md
-│       ├── progress.template.md
-│       └── project.template.md
+│       └── progress.template.md
 ```
 
 ---
@@ -75,11 +74,6 @@ OpenCode sohbet penceresine **`00_startup/startup.md` dosyasının tamamını ya
 > **Ne olacak:** AI (Orchestrator) `startup.md` içindeki 10 adımlı prosedürü yürütecek. Sizden onay/karar alacağı yerlerde soru soracak.
 
 ---
-
-> **Zorunlu Kurallar:**
-> - Tüm sorular ve seçimler **seçim kutuları ile (`( )` radyo düğmesi veya `[ ]` onay kutusu)** sunulur.
-> - Proje verileri, teknik altyapı ve amaç otomatik tespit edilse bile **mutlaka kullanıcıya teyit ettirilir**.
-> - Seçilen MCP sunucuları için **API Key, URL, port, graph adı gibi parametreler kullanıcıya tek tek sorulur**.
 
 ## 4. AI Sizden İsteyeceği Bilgiler (Hazır Olun)
 
@@ -139,15 +133,15 @@ Seçtiğiniz modüller için:
 
 ### Adım 6 — Memory Bank Dosyaları Üretilir (Markdown Export)
 7 şablon (`templates/*.template.md`) doldurularak `.project-docs/20_memory-bank/` altına yazılır:
-- `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md`, `progress.md`, `project.md`
+- `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md`, `progress.md`
 
 ### Adım 6b — LogSeq Entegrasyonu (mcp-logseq Seçildiyse)
 **LogSeq AÇIK OLMALI.** AI şunları yapar:
-1. LogSeq 2.0 DB mimarisine uygun olarak sayfaları oluşturur (katı klasör/namespace yerine `project::` ve `parent::` özellikleri esas alınır).
-2. `MemoryBank` (hub) + 7 alt sayfayı MCP ile oluşturur.
-3. Markdown içeriklerini sayfalara aktarır.
-4. Sayfaları `[[wikilink]]` ile bağlar.
-5. Sayfalara **properties ekler (`project:: [[ProjeAdı]]`, `parent:: [[MemoryBank]]`, `tags:: ["blazor", "sqlite"]`, `status:: active`)**.
+1. `#project`, `#memory-bank` ve doküman etiketlerini Tag Class olarak doğrular
+2. Proje sayfasını oluşturur ve `#project` ile etiketler
+3. `[[Memory Bank]]` altında `<ProjeAdı>` bloğunu oluşturur (`#memory-bank` + `Project Name`)
+4. 6 doküman bloğunu ekler (her biri ilgili etiketle + `Project Name` ile projeye bağlı)
+5. Markdown içeriklerini bu bloklara aktarır
 
 > **Not:** Bu adım LogSeq açıkken çalışır. Kapalıysa sadece Markdown dosyaları üretilir (fallback).
 
@@ -160,7 +154,7 @@ Kök dizine `AGENTS.md` yazılır. İçerisinde:
 ### Adım 8 — Doğrulama ve Özet
 AI kurulum raporu verir:
 - Ne kuruldu, hangi sürümler
-- LogSeq DB yapısı ve properties (`project::`, `parent::`)
+- LogSeq `[[Memory Bank]]` yapısı
 - `00_startup/` kitini saklamak mı silmek mi? (Öneri: saklayın)
 
 ---
@@ -186,8 +180,7 @@ yeni-proje/
 │   │   ├── systemPatterns.md
 │   │   ├── techContext.md
 │   │   ├── activeContext.md
-│   │   ├── progress.md
-│   │   └── project.md
+│   │   └── progress.md
 │   ├── 30_ai-prompts/
 │   │   ├── istekler-listesi-sablon.md
 │   │   └── <is-konu-slug>/                # Gelecek görevler için
@@ -198,16 +191,16 @@ yeni-proje/
 
 ### LogSeq Graph'ta (Canlı Katman)
 ```
-MemoryBank (hub page)
-├── projectbrief
-├── productContext
-├── systemPatterns
-├── techContext
-├── activeContext
-├── progress
-└── project
+[[Memory Bank]]
+└── <ProjeAdı>  (#memory-bank)
+     ├── Project Brief    (#project-brief)
+     ├── Product Context  (#product-context)
+     ├── System Patterns  (#system-patterns)
+     ├── Tech Context     (#tech-context)
+     ├── Active Context   (#active-context)
+     └── Progress         (#progress)
 ```
-Tümü `[[wikilink]]` ile birbirine bağlı, **properties (`project:: [[ProjeAdı]]`, `parent:: [[MemoryBank]]`, `tags:: [...]`)** ile etiketlenmiş.
+Her doküman bloğu ilgili etiketle işaretli ve `Project Name` özelliğiyle `#project` etiketli proje sayfasına bağlıdır.
 
 ---
 
@@ -224,7 +217,7 @@ Tümü `[[wikilink]]` ile birbirine bağlı, **properties (`project:: [[ProjeAd�
 1. AI değişiklikleri **MCP ile LogSeq DB'ye** yazar (`update_block` / `create_block`)
 2. **Siz** LogSeq'ten **Markdown export** alırsınız: `Dosya > Export > Markdown` (veya `Ctrl+E`)
 3. Export edilen dosyaları `.project-docs/20_memory-bank/` içine atarsınız
-4. `git add . && git commit -m "MemoryBank sync: <açıklama>"`
+4. `git add . && git commit -m "Memory Bank sync: <açıklama>"`
 
 > **Hatırlatma:** Otomasyon (git hook) ileride eklenebilir — bkz. `resources/memory-bank.md` §6.
 
@@ -259,7 +252,7 @@ opencode
 # 6. Sorduğu bilgileri ver, modül seç, bekle
 
 # 7. Bittiğinde:
-#    - LogSeq'te projenin MemoryBank sayfalarını kontrol et (`project::` / `parent::`)
+#    - LogSeq'te [[Memory Bank]] altındaki <ProjeAdı> bloğunu kontrol et
 #    - .project-docs/20_memory-bank/ git commit et
 ```
 

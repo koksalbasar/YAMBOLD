@@ -20,8 +20,7 @@
 >     ├── systemPatterns.template.md
 >     ├── techContext.template.md
 >     ├── activeContext.template.md
->     ├── progress.template.md
->     └── project.template.md
+>     └── progress.template.md
 > ```
 
 ---
@@ -52,18 +51,13 @@ Yeni (veya mevcut) bir projede **OpenCode çalışma ekosistemini** kurar:
 
 ## 2. Kurulum Akışı (Sırayla Uygula)
 
-> **⚠️ KESİN KURALLAR (İstisnası Yoktur):**
-> 1. **Seçim Kutuları:** Kurulum aşamasında kullanıcıdan alınacak veriler mutlaka seçim kutuları ile (**radyo düğmesi `( )`** veya **onay kutusu `[ ]`**) sunulmalıdır.
-> 2. **Teyit Zorunluluğu:** Proje verileri, teknik altyapı, proje amacı vb. **mevcut projeden otomatik tespit edilse bile** kullanıcıya sunularak açıkça onaylatılmalıdır.
-> 3. **MCP Bilgi Toplama:** Paket içindeki MCP sunucuları kurulacaksa ihtiyaç duyulan tüm parametreler (**API Key, URL, port, graph adı vb.**) kullanıcıya tek tek sorulmalıdır.
-
 ### Adım 0 — Proje Aşamasını Belirle
 
-Kullanıcıya mutlaka **radyo düğmeleri `( )`** ile sor:
+Kullanıcıya **sor**:
 
 > Bu proje hangi aşamada?
-> ( ) **(1) Başlangıç aşaması** — henüz kod yok veya çok az (greenfield)
-> ( ) **(2) İlerlemiş proje** — kod/çerçeve mevcut, üzerine ekosistem kurulacak (brownfield)
+> **(1) Başlangıç aşaması** — henüz kod yok veya çok az (greenfield)
+> **(2) İlerlemiş proje** — kod/çerçeve mevcut, üzerine ekosistem kurulacak (brownfield)
 
 Bu seçim, sonraki adımların davranışını belirler:
 - **(1) Başlangıç:** Her şey sıfırdan kurulur; çakışma taraması kısa tutulur.
@@ -71,10 +65,11 @@ Bu seçim, sonraki adımların davranışını belirler:
 
 ---
 
-### Adım 1 — Proje Tespiti ve Teyidi
+### Adım 1 — Proje Tespiti
 
-1. Projenin **tipi, çerçevesi, dili, runtime'ı ve paket yöneticisini** tespit et (bkz. **Bölüm 8 — Tespit Kuralları**).
-2. **Zorunlu Teyit:** Tespit edilen veya edilmeyen tüm proje bilgileri (proje adı, türü, dili, çerçevesi, amacı, hedefleri) kullanıcıya açıkça listelenir ve radyo/onay kutuları ile **teyit ettirilir**. Otomatik tespit asla tek başına yeterli değildir; kullanıcı onay vermeden sonraki adıma geçilmez.
+Projenin **tipi, çerçevesi, dili, runtime'ı ve paket yöneticisini** tespit et. Bunun için kökteki işaret dosyalarına bak (bkz. **Bölüm 8 — Tespit Kuralları**).
+
+Tespit edilemeyen / belirsiz kalan bilgileri **kullanıcıya sor** (ör. proje adı, amacı, hedefleri). Tespit sonuçlarını kullanıcıya göster ve onaylat.
 
 ---
 
@@ -90,11 +85,11 @@ Bu seçim, sonraki adımların davranışını belirler:
 | Memory Bank dosyaları | var mı? |
 | `.gitignore` | var mı? |
 
-Mevcut her varlık için kullanıcıya **radyo düğmeleriyle `( )`** üç seçenek sun (önerini belirt):
+Mevcut her varlık için kullanıcıya **üç seçenek** sun (önerini belirt):
 
-( ) 1. **Atla** — mevcut olanı koru, dokunma (raporla).
-( ) 2. **Yedekle + üzerine yaz** — önce `_backup/` altına kopyala, sonra yenisiyle değiştir.
-( ) 3. **Birleştir** — mevcut içerikle yeni şablonu uyumlu şekilde birleştir.
+1. **Atla** — mevcut olanı koru, dokunma (raporla).
+2. **Yedekle + üzerine yaz** — önce `_backup/` altına kopyala, sonra yenisiyle değiştir.
+3. **Birleştir** — mevcut içerikle yeni şablonu uyumlu şekilde birleştir.
 
 > **ZORUNLU:** Kullanıcı karar vermeden hiçbir mevcut dosya değiştirilmez. Varsayılan davranış asla "sessizce üzerine yazma" değildir.
 
@@ -102,7 +97,7 @@ Mevcut her varlık için kullanıcıya **radyo düğmeleriyle `( )`** üç seçe
 
 ### Adım 3 — Modül Seçimi
 
-Kullanıcıya kurulacak modülleri **onay kutuları `[ ]`** içeren bir kontrol listesi olarak sun (bkz. **Bölüm 6 — Modül Kataloğu**). Zorunlu (core) modüller her zaman kurulur; opsiyonel olanlar kullanıcının seçimine göre `[x]` işaretlenir.
+Kullanıcıya kurulacak modülleri bir **kontrol listesi** olarak sun (bkz. **Bölüm 6 — Modül Kataloğu**). Zorunlu (core) modüller her zaman kurulur; opsiyonel olanlar kullanıcının seçimine göre.
 
 Her modül için: kısa açıklama + ne yüklediği + (varsa) bağımlılığı. Kullanıcının seçimlerini kaydet ve sonraki adımlarda yalnızca seçilenleri kur.
 
@@ -116,13 +111,13 @@ Seçilen modüllere göre ilgili alt dizinleri de aç (ör. metodoloji seçilmed
 
 ---
 
-### Adım 5 — Üçüncü Taraf Kurulumları ve MCP Yapılandırması
+### Adım 5 — Üçüncü Taraf Kurulumları
 
 Seçilen üçüncü taraf modüller için `00_startup/third-party-manifest.md` dosyasını oku ve oradaki **Kaynak** bilgilerine göre **en güncel sürümü** kur:
 
 - npm tabanlı → `npm i -D <paket>` (son sürüm otomatik çekilir).
 - GitHub tabanlı skill → ilgili repodan istenen `SKILL.md` klasörünü `.opencode/skills/<skill-adı>/` altına kopyala.
-- **MCP Sunucuları:** `opencode.json` içinde gerekli `mcp` bloğunu yaz. **Zorunlu Kural:** Kurulacak her MCP sunucusu için gerekli parametreler (**API Key, URL, port, graph adı vb.**) kullanıcıya ayrı ayrı sorularak toplanır ve konfigürasyona işlenir. Asla varsayılan boş veya sahte değerler yazılmaz.
+- MCP → `opencode.json` içinde gerekli `mcp` bloğunu, resmî kaynaktan doğrulanmış `command`/`args`/`env` ile yaz.
 
 > Kaynak ulaşılamazsa **elle kurulum** alternatifini sun; sessizce eski sürüm kurma.
 
@@ -143,11 +138,13 @@ Seçilen üçüncü taraf modüller için `00_startup/third-party-manifest.md` d
 
 `mcp-logseq` modülü seçildiyse (LogSeq 2.0 DB tabanlı Memory Bank için):
 
-1. LogSeq graph içinde projenin sayfalarını oluştur. (LogSeq 2.0 DB mimarisinde katı klasör/namespace yerine **properties** esastır).
-2. `MemoryBank` (hub) + alt sayfaları (`projectbrief`, `productContext`, `systemPatterns`, `techContext`, `activeContext`, `progress`, `project`) MCP ile oluştur.
-3. Adım 6'daki Markdown içeriklerini bu sayfalara aktar; sayfaları `[[wikilink]]` ile bağla.
-4. Sayfalara **ilişkisel properties ekle (`project:: [[ProjeAdı]]`, `parent:: [[MemoryBank]]`, `tags:: [...]`, `status:: active`)**.
-5. `.opencode/opencode.json` içinde `mcp-logseq` konfigürasyonunu doğrula (manifest §3.2).
+1. `#project`, `#memory-bank` ve doküman etiketlerinin (`#project-brief`, `#product-context`, `#system-patterns`, `#tech-context`, `#active-context`, `#progress`) **Tag Class** olarak tanımlı olduğunu doğrula (Root'u extend eder, `Project Name` özelliğini taşır).
+2. Proje sayfasını oluştur ve `#project` etiketiyle işaretle.
+3. `[[Memory Bank]]` sayfasında `<ProjeAdı>` bloğunu oluştur; `#memory-bank` etiketi + `Project Name = <ProjeAdı>` özelliğini ekle.
+4. Bu bloğun altına 6 doküman bloğunu ekle; her birini ilgili etiketle işaretle ve `Project Name` özelliğini proje sayfasına bağla.
+5. Adım 6'daki Markdown içeriklerini bu bloklara aktar.
+6. `.opencode/opencode.json` içinde `mcp-logseq` konfigürasyonunu doğrula (manifest §3.2).
+7. **MCP Erişilebilirlik Doğrulaması (zorunlu):** `mcp-logseq`'ün gerçekten çalıştığını **araç çağrısıyla** doğrula (ör. `[[Memory Bank]]` blok ağacını çek). Çalışmıyorsa fallback modu aktif kabul edilir ve `activeContext.md`'de "Kaynak: Fallback (.md) — doğrulama: <araç adı> mevcut değil/başarısız" olarak beyan edilir. Kullanıcı/progress "tamamlandı" ifadesi MCP doğrulamasının yerini tutmaz.
 
 > **Çift mod:** AI, LogSeq açıkken MCP ile (birincil), kapalıyken `.project-docs/20_memory-bank/` Markdown dosyalarıyla (fallback) Memory Bank'a erişir. Senkronizasyon: **elle** (export → git commit). Otomasyon (git hook) ileride değerlendirilecek — bkz. `resources/memory-bank.md` §6.
 
@@ -170,12 +167,13 @@ Ayrıca `.opencode/opencode.json` içinde `instructions` alanına `AGENTS.md`'ye
 Kurulumu doğrula ve özet çıkar:
 
 1. Dizin yapısı oluştu mu? (`.project-docs/...` ve seçilen modüller)
-2. Memory Bank core dosyaları üretildi mi? (7 dosya)
+2. Memory Bank core dosyaları üretildi mi? (6 dosya)
 3. `AGENTS.md` kökte var mı?
 4. Seçilen üçüncü taraf varlıklar kuruldu mu? (versiyonlarıyla listele)
-5. `00_startup/` kitinin akıbeti: kullanıcıya sor — **sakla** (arşiv) mı, **sil** mi?
+5. **MCP Erişilebilirlik Doğrulaması:** Seçilen MCP sunucuları (özellikle `mcp-logseq`) **araç çağrısıyla** doğrulandı mı? Doğrulanamayanlar "doğrulanamadı — fallback" olarak işaretlendi mi?
+6. `00_startup/` kitinin akıbeti: kullanıcıya sor — **sakla** (arşiv) mı, **sil** mi?
 
-Kullanıcıya kısa bir **kurulum raporu** göster: ne kuruldu, hangi sürümler, hangi modüller seçildi, hangi çakışmalar nasıl çözüldü.
+Kullanıcıya kısa bir **kurulum raporu** göster: ne kuruldu, hangi sürümler, hangi modüller seçildi, hangi çakışmalar nasıl çözüldü, hangi MCP'ler doğrulandı/doğrulanamadı.
 
 ---
 
@@ -184,8 +182,9 @@ Kullanıcıya kısa bir **kurulum raporu** göster: ne kuruldu, hangi sürümler
 Kurulum şunlar sağlandığında başarılıdır:
 
 - [ ] `.project-docs/` kanonik yapısı kuruldu.
-- [ ] Memory Bank 7 core dosyası `.project-docs/20_memory-bank/` altında mevcut.
-- [ ] (mcp-logseq seçildiyse) LogSeq graph'ta MemoryBank sayfaları oluşturuldu ve `project::` / `parent::` ilişkileri kuruldu.
+- [ ] Memory Bank 6 core dosyası `.project-docs/20_memory-bank/` altında mevcut.
+- [ ] (mcp-logseq seçildiyse) `[[Memory Bank]]` hub'ında `<ProjeAdı>` bloğu (`#memory-bank`) + 6 doküman bloğu oluşturuldu.
+- [ ] (mcp-logseq seçildiyse) MCP erişilebilirliği **araç çağrısıyla** doğrulandı; doğrulanamadıysa fallback modu beyan edildi (`activeContext.md` Kaynak alanı).
 - [ ] Kökte `AGENTS.md` mevcut ve proje bilgilerini içeriyor.
 - [ ] `.opencode/opencode.json` `instructions` referansı doğru.
 - [ ] Seçilen üçüncü taraf modüller en güncel sürümle kuruldu.
@@ -215,8 +214,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 │   │   ├── systemPatterns.md
 │   │   ├── techContext.md
 │   │   ├── activeContext.md
-│   │   ├── progress.md
-│   │   └── project.md
+│   │   └── progress.md
 │   ├── 30_ai-prompts/                     # AI talimatları / görev klasörleri
 │   │   ├── istekler-listesi-sablon.md
 │   │   └── <is-konu-slug>/                # her iş için ayrı klasör
@@ -251,7 +249,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 |-------|----------|
 | `core-directory` | `.project-docs/` kanonik dizin yapısı |
 | `core-agents` | Kökte `AGENTS.md` |
-| `core-memory-bank` | `.project-docs/20_memory-bank/` 7 core dosyası (şablonlardan; LogSeq DB canlı katman + Markdown export yedeği) |
+| `core-memory-bank` | `.project-docs/20_memory-bank/` 6 core dosyası (şablonlardan; LogSeq DB canlı katman + Markdown export yedeği) |
 | `core-rules` | `.project-docs/10_rules/memory-bank.md` |
 
 ### Opsiyonel — kullanıcı seçer
@@ -309,7 +307,7 @@ Kökte şu işaret dosyalarını ara ve eşle:
 
 | Tespit / Kullanıcı bilgisi | Nereye yazılır |
 |----------------------------|----------------|
-| Proje adı | `AGENTS.md`, `projectbrief.md`, `project.md` (`{{PROJE_ADI}}`) |
+| Proje adı | `AGENTS.md`, `projectbrief.md` (`{{PROJE_ADI}}`) |
 | Proje açıklaması / amacı | `AGENTS.md`, `projectbrief.md`, `productContext.md` |
 | Proje tipi | `AGENTS.md` (`{{PROJE_TIPI}}`), `techContext.md` |
 | Çerçeve + versiyon | `AGENTS.md` (`{{CERCEVE}}`), `techContext.md`, `projectbrief.md` |

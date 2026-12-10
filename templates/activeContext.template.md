@@ -1,6 +1,11 @@
 # Active Context
 
-> **LogSeq:** Bu dosya bir LogSeq page'ine karşılık gelir. Sayfa başına properties ekle (JSON: `tags: ["<konu>"], status: "active", project: "<PROJE_ADI>"`); ilgili kavramlara ve `[[MemoryBank]]` hub sayfasına `[[wikilink]]` ver.
+> **LogSeq (2.0 DB):** Bu dosya, `[[Memory Bank]]` sayfasındaki **<PROJE_ADI>** bloğunun (`#memory-bank`) alt bloğu olan **Active Context** bloğunun (`#active-context`) Markdown export karşılığıdır. Blok, `Project Name` özelliğiyle `#project` etiketli proje sayfasına bağlanır.
+
+## Kaynak Beyanı (Source Declaration)
+
+- **Kaynak:** [LogSeq MCP | Fallback (.md)] — doğrulama: <araç adı + çağrı sonucu>
+- Oturum başında MCP erişilebilirliği kontrol edilir; mevcut + başarılı çağrı yoksa fallback zorunludur ve buraya yazılır.
 
 ## Current State ({{TARIH}})
 

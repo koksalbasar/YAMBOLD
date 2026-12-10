@@ -1,6 +1,6 @@
 # Tech Context
 
-> **LogSeq:** Bu dosya bir LogSeq page'ine karşılık gelir. Sayfa başına properties ekle (JSON: `tags: ["<konu>"], status: "active", project: "<PROJE_ADI>"`); ilgili kavramlara ve `[[MemoryBank]]` hub sayfasına `[[wikilink]]` ver.
+> **LogSeq (2.0 DB):** Bu dosya, `[[Memory Bank]]` sayfasındaki **<PROJE_ADI>** bloğunun (`#memory-bank`) alt bloğu olan **Tech Context** bloğunun (`#tech-context`) Markdown export karşılığıdır. Blok, `Project Name` özelliğiyle `#project` etiketli proje sayfasına bağlanır.
 
 ## Technologies
 

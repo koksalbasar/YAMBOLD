@@ -22,9 +22,10 @@ Bu depo, **herhangi bir yeni (veya mevcut) projeye** şunları tek seferde kurma
 ## 🚀 Hızlı Başlangıç (Yeni Proje İçin)
 
 > **Zorunlu Kurallar:**
-> - Kurulum sırasında tüm kullanıcı seçimleri **seçim kutuları (`( )` radyo / `[ ]` onay kutusu)** ile yapılır.
-> - Tespit edilen proje bilgileri ve altyapı **otomatik tespit edilse bile kullanıcıya teyit ettirilir**.
-> - Seçilen MCP sunucuları için **API Key, URL, port, graph adı gibi gereksinimler kullanıcıya tek tek sorulur**.
+> - **Kesin Karar Yasağı:** YZ, tespitlerine veya analizlerine dayanarak tek başına karar veremez; tüm tespit ve öneriler kullanıcıya sunulur. Kararlar mutlaka kullanıcı tarafından verilir.
+> - **Seçim Kutuları ile Karar Alınması:** Kullanıcı seçimleri ve onayları mutlaka **seçim kutuları (`( )` radyo / `[ ]` onay kutusu)** ile sunulur ve karar bu seçimlere dayanır.
+> - **Teyit Zorunluluğu:** Proje bilgileri ve altyapı otomatik tespit edilse bile **kullanıcıya listelenerek onaylatılır**.
+> - **MCP Bilgi Toplama:** Seçilen MCP sunucuları için **API Key, URL, port, graph adı gibi gereksinimler kullanıcıya tek tek sorulur**.
 
 ```bash
 # 1. Proje klasörü oluştur ve git init
