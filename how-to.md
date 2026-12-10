@@ -109,8 +109,53 @@ OpenCode sohbet penceresine **`00_startup/startup.md` dosyasının tamamını ya
 ### Adım 1 — Proje Tespiti
 AI kökteki dosyalara bakarak çerçeve/dili tespit eder. Eksikse sizden ister.
 
-### Adım 2 — Çakışma Kontrolü
-Yeni projede dosya yok → atlanır.
+### Adım 2 — Çakışma Kontrolü / Mevcut Varlık Taraması
+
+**Sıfır kurulum (greenfield):** Kökte işaret dosyası, `AGENTS.md`, `.opencode/`, `.project-docs/`, `.gitignore` yoksa bu adım atlanır; hiçbir şey ezilmez.
+
+**Güncelleme (brownfield):** Aşağıdaki listeyi işlet. **Hiçbir mevcut dosya kullanıcı kararı olmadan değiştirilmez.**
+
+#### Tarama listesi — mevcut mi?
+
+- [ ] Kök `AGENTS.md`
+- [ ] `.opencode/opencode.json` — `instructions`, `plugin`, `mcp` blokları
+- [ ] `.opencode/package.json`
+- [ ] `.opencode/skills/`
+- [ ] `.project-docs/` (veya eski `docs/`, `Documents/`)
+- [ ] `.project-docs/20_memory-bank/` + Memory Bank `.md` dosyaları
+  - [ ] **6 core:** `projectbrief`, `productContext`, `systemPatterns`, `techContext`, `activeContext`, `progress`
+  - [ ] **Opsiyonel:** `project`
+- [ ] `.project-docs/10_rules/memory-bank.md`
+- [ ] `.gitignore`
+
+#### Her mevcut varlık için 3 seçenek *(öneri işaretle; karar kullanıcının)*
+
+1. **Atla** — mevcudu koru, dokunma, raporla.
+2. **Yedekle + üzerine yaz** — önce `.project-docs/50_helpers/_backup/<zaman-damgası>/` altına kopyala, sonra değiştir.
+3. **Birleştir** — mevcut içerikle yeni şablonu uyumlu şekilde birleştir.
+
+#### LogSeq→Miyo göçü *(eski LogSeq tabanlı kit/proje kurulumuysa)*
+
+- [ ] **`mcp-logseq` tespiti:** `.opencode/opencode.json` içinde `mcp-logseq` / `logseq` server bloğu var mı? Varsa kaldırmak için kullanıcı onayı iste; **port, API token, graph adı, `LOGSEQ_*` env değerlerini repo'ya taşıma / commitleme**; yalnızca kaldır.
+- [ ] **LogSeq süreç kalıntılarını tara** *(kök + `.project-docs/` + `templates/` + `resources/` + `AGENTS.md`):*
+  - `LogSeq`, `logseq`, `mcp-logseq`, `LogSeq MCP`, `LogSeq DB`
+  - `[[Memory Bank]]`, `[[wikilink]]`, `#memory-bank`, `#project`, `Project Name`, `Tag Class`, `Property`
+  - `Markdown export`, `LogSeq export`, `Ctrl+E`, `Dosya > Export > Markdown`
+  - `get_page_content`, `get_page_backlinks`, `get_page_blocks_tree`, `update_block`, `create_block`, `insert_block`
+  - `Kaynak: LogSeq MCP`, `Kaynak: Fallback (.md)`, `Fallback (.md)`, `fallback modu`, `MCP erişilebilirlik`
+  - `LogSeq açıksa`, `LogSeq kapalıysa`, `LogSeq açıkken`, `LogSeq kapalıyken`
+  - export → `.project-docs/20_memory-bank/` → git commit (elle eşitleme)
+- [ ] **`AGENTS.md` protokolünü dönüştür** *(Atla / Birleştir / Yedekle + üzerine yaz):*
+  - okuma: `mcp-logseq` + `[[Memory Bank]]` + MCP/fallback → **Miyo** (`miyo search`, `miyo files`; Miyo kapalıysa `.md`)
+  - yazma: MCP + LogSeq DB + export → **doğrudan `.md`**
+  - senkron: export → git → **Miyo indeksi** otomatik tarama + `miyo folders` doğrulama
+- [ ] **`.project-docs/10_rules/memory-bank.md`** kural dosyasını güncellenmiş **Miyo + `.md`** `resources/memory-bank.md` sürümüyle Atla / Birleştir / Üzerine yaz.
+- [ ] **`.project-docs/20_memory-bank/*.md` içeriği koru.** Daha önce LogSeq'ten **Markdown export** edilmiş dosyalar varsa içeriği `.md` ile eşleştir; **canlı kaynak LogSeq DB varsayma**; yeniden LogSeq'ten export almak yerine mevcut `.md`'yi koru + güncelle.
+- [ ] **Şablon kalıntılarını temizle:** LogSeq başlık notu, `[[Memory Bank]]` `<ProjeAdı>` bloğu, Tag Class / `Project Name` açıklaması, `Markdown export karşılığı`, `LogSeq page` notu. *(Bu kitin `templates/` klasörü temizse Atla.)*
+- [ ] **Memory Bank sayımını kanoniğe çek:** 6 core + opsiyonel `project` (en fazla 7); 7/6 çelişkisi varsa kullanıcı onayıyla hizala.
+- [ ] **Miyo kurulumu ve kayıt:** Miyo app kurulu + açık; `miyo` CLI tam yol; proje kökü veya `.project-docs/` izlenecek klasör olarak ekle. *(Bkz. §1.1 + manifest §4.)*
+- [ ] **Miyo indeks doğrulama:** `miyo folders` → `indexed_files = total_files`; `miyo search "<ProjeAdı>"`; `miyo files`.
+- [ ] **Git hijyeni:** yedek `.project-docs/50_helpers/_backup/<zaman-damgası>/`; `git diff` ile yalnızca onaylanan bölümlerin değiştiğini kontrol et; hiçbir secret repo'ya yazma.
 
 ### Adım 3 — Modül Seçimi (Siz Seçersiniz)
 AI bir checklist sunar. **Zorunlular** her zaman kurulu; opsiyonelleri işaretlersiniz:
@@ -119,7 +164,7 @@ AI bir checklist sunar. **Zorunlular** her zaman kurulu; opsiyonelleri işaretle
 |-------|----------|------|
 | `core-directory` | `.project-docs/` klasör yapısı | ✅ Zorunlu |
 | `core-agents` | Kök `AGENTS.md` | ✅ Zorunlu |
-| `core-memory-bank` | 7 Memory Bank dosyası (Markdown) | ✅ Zorunlu |
+| `core-memory-bank` | 6 core + opsiyonel `project` (`.md` — Miyo indeksler); canonical 6 + opsiyonel project, en fazla 7 | ✅ Zorunlu |
 | `core-rules` | `memory-bank.md` kural dosyası | ✅ Zorunlu |
 | `workflow-methodology` | Oturum bazlı faz metodolojisi | ✅ Önerilir |
 | `ai-prompts-infra` | İstekler listesi şablonu + görev klasörü | ✅ Önerilir |
@@ -140,8 +185,11 @@ Seçtiğiniz modüller için:
 - MCP konfigürasyonu `.opencode/opencode.json`'a yazılır
 
 ### Adım 6 — Memory Bank Dosyaları Üretilir
-7 şablon (`templates/*.template.md`) doldurularak `.project-docs/20_memory-bank/` altına **doğrudan Markdown (.md) dosyaları** olarak yazılır:
-- `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md`, `progress.md`
+`.project-docs/20_memory-bank/` altına **doğrudan Markdown (.md) dosyaları** yazılır. `AGENTS.template.md` bu adım için değil, Adım 7'de kök `AGENTS.md` için kullanılır.
+
+- **6 core (zorunlu):** `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md`, `progress.md`
+- **Opsiyonel `project`:** `project.md` (`project.template.md`) — seçildiyse üret; canonical 6 + opsiyonel project, en fazla 7
+- `templates/` toplam 8 şablon (6 core + opsiyonel project + AGENTS).
 
 ### Adım 6b — Miyo İndeks Kaydı (miyo-integration Seçildiyse)
 1. Miyo'nun projenizi (veya `.project-docs/` klasörünü) izleyen klasör olarak ekleyin (bkz. §1.1).
@@ -185,7 +233,8 @@ yeni-proje/
 │   │   ├── systemPatterns.md
 │   │   ├── techContext.md
 │   │   ├── activeContext.md
-│   │   └── progress.md
+│   │   ├── progress.md
+│   │   └── project.md            # (opsiyonel) Project Intelligence
 │   ├── 30_ai-prompts/
 │   │   ├── istekler-listesi-sablon.md
 │   │   └── <is-konu-slug>/                # Gelecek görevler için
@@ -203,7 +252,8 @@ Miyo (izlenen klasör: <proje-kökü> / .project-docs/)
      ├── systemPatterns.md
      ├── techContext.md
      ├── activeContext.md
-     └── progress.md
+     ├── progress.md
+     └── project.md   # (opsiyonel)
 ```
 `miyo search` ile bu dosyalar anlamsal (semantic) olarak sorgulanabilir.
 

@@ -23,24 +23,24 @@ AI, oturumlar arasında hafızasını kaybeder. Memory Bank, projenin kalıcı b
 
 ## 3. Yapı (Dosya Tabanlı)
 
-Memory Bank, `.project-docs/20_memory-bank/` altındaki ayrı `.md` dosyalarından oluşur:
+**Canonical yapı: 6 core + opsiyonel `project`.** Memory Bank, `.project-docs/20_memory-bank/` altındaki ayrı `.md` dosyalarından oluşur. **6 core** her zaman üretilir; **`project.md`** (Project Intelligence) opsiyoneldir. (`templates/` içindeki `AGENTS.template.md` kök `AGENTS.md` içindir, Memory Bank için değil.)
 
 ```
 .project-docs/20_memory-bank/
-  ├── projectbrief.md        # Project Brief
-  ├── productContext.md      # Product Context
-  ├── systemPatterns.md      # System Patterns
-  ├── techContext.md         # Tech Context
-  ├── activeContext.md       # Active Context
-  ├── progress.md            # Progress
-  └── project.md             # Project Intelligence
+  ├── projectbrief.md        # Project Brief      (core)
+  ├── productContext.md      # Product Context    (core)
+  ├── systemPatterns.md      # System Patterns    (core)
+  ├── techContext.md         # Tech Context       (core)
+  ├── activeContext.md       # Active Context     (core)
+  ├── progress.md            # Progress           (core)
+  └── project.md             # Project Intelligence  (opsiyonel)
 ```
 
 ### Bileşenler
 
 | Öğe | Dosya | Açıklama |
 |-----|-------|----------|
-| **Proje** | `project.md` | Proje zekâsı: kritik desenler, kullanıcı tercihleri, kararların evrimi, bilinen zorluklar |
+| **(Opsiyonel) Proje** | `project.md` | *(opsiyonel)* Proje zekâsı: kritik desenler, kullanıcı tercihleri, kararların evrimi, bilinen zorluklar |
 | **Project Brief** | `projectbrief.md` | Projenin özeti, temel hedefleri, kapsamı, kısıtları |
 | **Product Context** | `productContext.md` | Neden var, çözdüğü problemler, nasıl çalışmalı |
 | **System Patterns** | `systemPatterns.md` | Mimari genel bakış, teknik kararlar, bileşen ilişkileri |
@@ -100,6 +100,6 @@ Memory Bank, `.project-docs/20_memory-bank/` altındaki ayrı `.md` dosyalarınd
 | Kalıcı içerik (yazma) | `.project-docs/20_memory-bank/*.md` (doğrudan yazılır) |
 | Canlı okuma | Miyo indeksi (`miyo search` / `miyo files`) |
 | İndeks güncelleme | Otomatik tarama (`miyo folders` ile doğrula) |
-| Yapı | Dosya tabanlı: 7 `.md` dosyası |
-| Dokümanlar | projectbrief, productContext, systemPatterns, techContext, activeContext, progress, project |
+| Yapı | Dosya tabanlı: **6 core + opsiyonel `project`** (en fazla 7 `.md`; canonical 6 + opsiyonel project) |
+| Dokümanlar | projectbrief, productContext, systemPatterns, techContext, activeContext, progress + opsiyonel project |
 | Yazma bağımlılığı | Yok (`.md` doğrudan yazılır; Miyo yalnızca okuma/içindekiler) |

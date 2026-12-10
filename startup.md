@@ -127,6 +127,12 @@ Seçilen üçüncü taraf modüller için `00_startup/third-party-manifest.md` d
 
 `00_startup/templates/` içindeki şablonları, Adım 1'de tespit ettiğin + kullanıcıdan aldığın değerlerle doldurup `.project-docs/20_memory-bank/` altına **Markdown dosyaları** olarak yaz (bkz. **Bölüm 9 — Şablon Doldurma Haritası**).
 
+**Üretilecek dosyalar (kanonik):**
+- **6 core (zorunlu):** `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md`, `progress.md`
+- **Opsiyonel `project`:** `project.md` (`project.template.md`) — seçildiyse üret; canonical yapı 6 core + opsiyonel project = en fazla 7
+- `AGENTS.template.md` bu adım için **değil**, Adım 7'de kök `AGENTS.md` için kullanılır. (`templates/` toplam 8 şablon: 6 core + opsiyonel project + AGENTS.)
+
+**Üretim kuralları:**
 - `{{...}}` yer tutucularını gerçek değerlerle değiştir.
 - Bilinmeyen / projede henüz olmayan alanları "henüz tanımlanmadı" veya makul bir iskelet ile bırak; uydurma.
 - Dosya adları: şablon adından `.template` çıkar (ör. `projectbrief.template.md` → `projectbrief.md`).
@@ -163,7 +169,7 @@ Ayrıca `.opencode/opencode.json` içinde `instructions` alanına `AGENTS.md`'ye
 Kurulumu doğrula ve özet çıkar:
 
 1. Dizin yapısı oluştu mu? (`.project-docs/...` ve seçilen modüller)
-2. Memory Bank core dosyaları üretildi mi? (6 dosya)
+2. Memory Bank 6 core dosyası üretildi mi? (+ seçildiyse opsiyonel `project`; en fazla 7)
 3. `AGENTS.md` kökte var mı?
 4. Seçilen üçüncü taraf varlıklar kuruldu mu? (versiyonlarıyla listele)
 5. **Miyo İndeks Doğrulaması:** (miyo-integration seçildiyse) Miyo indeksi `.project-docs/20_memory-bank/` dosyalarını içeriyor mu? (`miyo folders` / `miyo search` ile doğrula.)
@@ -179,6 +185,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 
 - [ ] `.project-docs/` kanonik yapısı kuruldu.
 - [ ] Memory Bank 6 core dosyası `.project-docs/20_memory-bank/` altında mevcut.
+- [ ] (opsiyonel `project` seçildiyse) `project.md` üretildi.
 - [ ] (miyo-integration seçildiyse) `.project-docs/20_memory-bank/` klasörü Miyo'ya eklendi ve indekslendi (`miyo folders` ile doğrulandı).
 - [ ] Kökte `AGENTS.md` mevcut ve proje bilgilerini içeriyor.
 - [ ] `.opencode/opencode.json` `instructions` referansı doğru.
@@ -203,13 +210,14 @@ Kurulum şunlar sağlandığında başarılıdır:
 │   │   └── 00_SessionBasedWorkflow_Methodology.md
 │   ├── 10_rules/                          # Kurallar (bakım/naming kuralları)
 │   │   └── memory-bank.md
-│   ├── 20_memory-bank/                    # Kalıcı hafıza (core dosyalar)
+│   ├── 20_memory-bank/                    # Kalıcı hafıza (6 core + opsiyonel project)
 │   │   ├── projectbrief.md
 │   │   ├── productContext.md
 │   │   ├── systemPatterns.md
 │   │   ├── techContext.md
 │   │   ├── activeContext.md
-│   │   └── progress.md
+│   │   ├── progress.md
+│   │   └── project.md                    # (opsiyonel)
 │   ├── 30_ai-prompts/                     # AI talimatları / görev klasörleri
 │   │   ├── istekler-listesi-sablon.md
 │   │   └── <is-konu-slug>/                # her iş için ayrı klasör
@@ -227,7 +235,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 | Öğe | Kural | Örnek |
 |-----|-------|-------|
 | Görev klasörü | `[YYMMDD]-[NN]-[is-konu-slug]` — `NN` gün içindeki görev sayısı (`01`, `02`, …), her gün sıfırlanır | `261025-01-RaporEntegrasyonu` |
-| Faz dosyası | `Faz_[NN]_[FazAdi]_Prompt.md` — `NN` görev içi sıra (`01`, `02`, …), her görevde sıfırlanır | `Faz_01_Altyapi_Prompt.md` |
+| Faz dosyası | `Faz_[NN]_<FazAdi>.md` — `NN` görev içi sıra (`01`, `02`, …), her görevde sıfırlanır | `Faz_01_Altyapi.md` |
 | İlerleme / devir | `CHECKPOINT.md` — aktif ilerleme, her faz sonunda güncellenir | `CHECKPOINT.md` |
 | Kapanış kanıtı | `COMPLETED.md` — tüm fazlar onaylanınca oluşur | `COMPLETED.md` |
 | Müşteri isteği | `Kullanici-Istekleri.md` (veya `istekler-listesi-sablon.md`'ye göre) | `Kullanici-Istekleri.md` |
@@ -244,7 +252,7 @@ Kurulum şunlar sağlandığında başarılıdır:
 |-------|----------|
 | `core-directory` | `.project-docs/` kanonik dizin yapısı |
 | `core-agents` | Kökte `AGENTS.md` |
-| `core-memory-bank` | `.project-docs/20_memory-bank/` 6 core dosyası (şablonlardan; `.md` doğrudan yazılır, Miyo indeksler) |
+| `core-memory-bank` | `.project-docs/20_memory-bank/` 6 core + opsiyonel `project.md` (şablonlardan; `.md` doğrudan yazılır, Miyo indeksler) |
 | `core-rules` | `.project-docs/10_rules/memory-bank.md` |
 
 ### Opsiyonel — kullanıcı seçer
@@ -257,8 +265,8 @@ Kurulum şunlar sağlandığında başarılıdır:
 | `skill-frontend-design` | `frontend-design` skill'i | manifest §2.1 |
 | `skill-superpowers` | `web-clone`, `visual-verdict` ve seçilen diğer superpowers skill'leri | manifest §2.2 |
 | `mcp-radzen` | Radzen Blazor Studio MCP | manifest §3.1 |
-| `miyo-integration` | Miyo (Memory Bank okuma / indeksleme) | `resources/memory-bank.md` + `how-to.md` §1.1 |
-| `mcp-stitch` | Stitch MCP | manifest §3.3 |
+| `miyo-integration` | Miyo (Memory Bank okuma / indeksleme) | `resources/memory-bank.md` + `how-to.md` §1.1 + manifest §4 |
+| `mcp-stitch` | Stitch MCP | manifest §3.2 |
 
 > `skill-superpowers` modülü seçildiğinde, superpowers'ın tüm skill'lerini değil; kullanıcıya **hangilerini** istediğini ayrıca sor (`web-clone`, `visual-verdict`, `test-driven-development`, vb.).
 
@@ -302,7 +310,7 @@ Kökte şu işaret dosyalarını ara ve eşle:
 
 | Tespit / Kullanıcı bilgisi | Nereye yazılır |
 |----------------------------|----------------|
-| Proje adı | `AGENTS.md`, `projectbrief.md` (`{{PROJE_ADI}}`) |
+| Proje adı | `AGENTS.md`, `projectbrief.md` (`{{PROJE_ADI}}`); (opsiyonel `project.md` `{{PROJE_ADI}}`) |
 | Proje açıklaması / amacı | `AGENTS.md`, `projectbrief.md`, `productContext.md` |
 | Proje tipi | `AGENTS.md` (`{{PROJE_TIPI}}`), `techContext.md` |
 | Çerçeve + versiyon | `AGENTS.md` (`{{CERCEVE}}`), `techContext.md`, `projectbrief.md` |
@@ -312,6 +320,9 @@ Kökte şu işaret dosyalarını ara ve eşle:
 | Mimari / bileşen ilişkileri | `systemPatterns.md` (proje büyüdükçe doldurulur; başta iskelet) |
 | Tarih / son değişiklik | `activeContext.md` |
 | Durum özeti | `progress.md` |
+| *(opsiyonel)* Proje zekâsı | `project.md` (`project.template.md`) — kritik desenler, kullanıcı tercihleri, karar evrimi, zorluklar, araç kullanımı; **seçildiyse** |
+
+> **Kanonik sayım:** `templates/` toplam 8 şablon. `.project-docs/20_memory-bank/` çıktısı = **6 core + opsiyonel `project`** (en fazla 7). `AGENTS.template.md` kök `AGENTS.md` içindir (Adım 7). **6 core:** projectbrief, productContext, systemPatterns, techContext, activeContext, progress.
 
 > Tespit edilemeyen alanları boş bırak ve ilgili satıra `(henüz tanımlanmadı)` yaz; tahminle doldurma.
 

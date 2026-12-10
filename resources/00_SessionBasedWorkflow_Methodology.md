@@ -147,8 +147,8 @@ Her yeni oturum başlangıcında Orchestrator aşağıdaki kontrolü yapar:
 │   ├── 20_memory-bank/              # Kalıcı bağlam (Memory Bank)
 │   ├── 30_ai-prompts/               # AI talimatları merkezi
 │   │   └── <is-konu-slug>/          # Her iş için ayrı klasör
-│   │       ├── Faz_1_<FazAdi>_Prompt.md
-│   │       ├── Faz_2_<FazAdi>_Prompt.md
+│   │       ├── Faz_01_<FazAdi>.md
+│   │       ├── Faz_02_<FazAdi>.md
 │   │       ├── ...
 │   │       ├── CHECKPOINT.md        # Aktif ilerleme / devir takibi
 │   │       └── COMPLETED.md         # (İş bittiğinde oluşur)
@@ -166,7 +166,7 @@ Her yeni oturum başlangıcında Orchestrator aşağıdaki kontrolü yapar:
 ### 5.2. Dosya Adlandırma Kuralları
 | Dosya | Amaç | Ne zaman güncellenir |
 |---|---|---|
-| `Faz_N_*_Prompt.md` | Faz talimatı (hazır prompt) | Plan onayından sonra bir kez |
+| `Faz_[NN]_<FazAdi>.md` | Faz talimatı (hazır prompt) | Plan onayından sonra bir kez |
 | `CHECKPOINT.md` | İlerleme + devir notları | Her faz sonunda |
 | `COMPLETED.md` | Resmi kapanış kanıtı | Tüm fazlar onaylandığında |
 

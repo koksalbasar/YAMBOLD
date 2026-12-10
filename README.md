@@ -10,7 +10,7 @@ Bu depo, **herhangi bir yeni (veya mevcut) projeye** şunları tek seferde kurma
 
 | Bileşen | Ne Yapar |
 |---------|----------|
-| **Memory Bank** | 7 core dosya (`projectbrief`, `productContext`, `systemPatterns`, `techContext`, `activeContext`, `progress`, `project`) — `.md` dosyaları (Miyo indeksler) |
+| **Memory Bank** | 6 core dosya (`projectbrief`, `productContext`, `systemPatterns`, `techContext`, `activeContext`, `progress`) + opsiyonel `project` — `.md` dosyaları (Miyo indeksler) |
 | **Oturum Bazlı Faz Yönetimi** | Görev → Faz → Checkpoint → Completed döngüsü; her oturum kendi bağlamını taşır |
 | **AGENTS.md** | OpenCode oturum başında okuyacağı ana talimat (metodoloji + Memory Bank protokolü) |
 | **Specialist Lanes (oh-my-opencode-slim)** | `@Slim-Orchestrator`, `@Slim-Explorer`, `@Slim-Fixer`, `@Slim-Designer`, `@Slim-Oracle`, `@Slim-Librarian` |
@@ -85,7 +85,7 @@ YAMBOLD/
 |-------|----------|
 | `core-directory` | `.project-docs/` kanonik dizin yapısı |
 | `core-agents` | Kök `AGENTS.md` |
-| `core-memory-bank` | 7 Memory Bank dosyası (`.md` — Miyo indeksler) |
+| `core-memory-bank` | 6 core + opsiyonel `project.md` (`.md` — Miyo indeksler); canonical: 6 core + opsiyonel project, en fazla 7 |
 | `core-rules` | `memory-bank.md` kural dosyası |
 
 ### Opsiyonel — Kullanıcı Seçer
@@ -110,8 +110,8 @@ YAMBOLD/
 | **anthropics/skills (frontend-design)** | https://github.com/anthropics/skills |
 | **obra/superpowers** | https://github.com/obra/superpowers |
 | **Miyo** | https://miyo.md/ |
-| **Radzen MCP** | https://www.radzen.com/ |
-| **Stitch MCP** | https://stitch.so/ |
+| **Radzen MCP** | https://www.radzen.com/blazor-studio/documentation/mcp-server |
+| **Stitch MCP** | https://stitch.withgoogle.com + https://stitch.google.com/docs/mcp/setup |
 
 ---
 
@@ -136,7 +136,7 @@ yeni-proje/
 │   │   ├── techContext.md
 │   │   ├── activeContext.md
 │   │   ├── progress.md
-│   │   └── project.md
+│   │   └── project.md                    # (opsiyonel) Project Intelligence
 │   ├── 30_ai-prompts/
 │   │   ├── istekler-listesi-sablon.md
 │   │   └── <is-konu-slug>/                # Gelecek görevler için
@@ -155,7 +155,7 @@ Miyo (izlenen klasör: <proje-kökü>/.project-docs/)
      ├── techContext.md
      ├── activeContext.md
      ├── progress.md
-     └── project.md
+     └── project.md   # (opsiyonel)
 ```
 `miyo search` ile bu dosyalar anlamsal (semantic) olarak sorgulanabilir.
 

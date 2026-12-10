@@ -53,53 +53,65 @@
 > Her biri ayrı bir **opsiyonel modül** olarak sunulur. Kesin `command`/`args`/`env` değerleri kurulum anında resmî kaynağından doğrulanır.
 
 ### 3.1. Radzen Blazor Studio MCP
-- **Açıklama:** Radzen Blazor Studio / Radzen Blazor for Visual Studio ile entegrasyon (solution yükleme, proje listeleme, sayfa ağacı, veritabanı bağlantıları).
-- **Kaynak:** Radzen resmî dokümantasyonu / MCP eklentisi. Kurulum anında doğrulanır.
-- **Not:** Yalnızca Radzen/Blazor projelerinde anlamlıdır.
+- **Açıklama:** Radzen Blazor Studio ile entegrasyon — uygulama/sayfa scaffolding, bileşen düzenleme, tema, veri kaynakları; proje listeleme / entity ve veritabanı bağlantılarının keşfi. *(Ayrı ürün olarak **Radzen Blazor MCP** — hosted component-docs MCP `https://app.radzen.com/mcp` + `X-Radzen-Key` — farklıdır; bu modül **Radzen Blazor Studio** local MCP'dir.)*
+- **Kaynak:** https://www.radzen.com/blazor-studio/documentation/mcp-server
+- **Not:** Yalnızca Radzen/Blazor projelerde anlamlıdır. **MCP paketi `npx @radzen/mcp-server` DEĞİLDİR.**
+- **Ön koşul:** Radzen Blazor Studio **açık ve projeniz yüklü**; **.NET 10 runtime**; `dotnet` PATH'te. *(Radzen Blazor Studio içindeki AI paneli bu MCP'yi otomatik yapılandırır; bu bölüm dışarıdan çalışan agent içindir.)*
+- **Sunucu:** `Radzen.Server.dll`, Radzen Blazor Studio ile birlikte gelir. transport **stdio**; command `dotnet`; args `["<Radzen.Server.dll tam yolu>", "--mcp"]`. **Port / API key / env ayarı gerekmez.**
+  - Windows DLL örneği: `c:\Program Files\Radzen Blazor Studio\resources\Radzen.Server\Radzen.Server.dll`
+  - macOS DLL örneği: `/Applications/Radzen Blazor Studio.app/Contents/Resources/Radzen.Server/Radzen.Server.dll`
+  - Kayıt adı: `radzen-blazor-studio`. Kit modülü: `mcp-radzen`.
 - **Örnek MCP Konfigürasyonu (`.opencode/opencode.json`'a eklenecek):**
   ```json
   {
     "mcp": {
-      "radzen": {
-        "command": "npx",
-        "args": ["-y", "@radzen/mcp-server"],
-        "env": {}
+      "radzen-blazor-studio": {
+        "type": "local",
+        "command": ["dotnet", "c:\\Program Files\\Radzen Blazor Studio\\resources\\Radzen.Server\\Radzen.Server.dll", "--mcp"],
+        "enabled": true
       }
     }
   }
   ```
-- **Kurulum notu:** Resmî paket adı ve komut kurulum anında `npm view @radzen/mcp-server` veya Radzen dokümantasyonundan doğrulanır.
+- **Kurulum notu:** `Radzen.Server.dll` tam yolunu **kendi OS'iniz** için düzeltin. Doğrulama: `claude mcp list`, agent'tan *"list the projects in my solution"*, veya OpenCode'da `radzen-blazor-studio` server listesi. Sorun olursa Radzen Blazor Studio açık + proje yüklü, `dotnet` PATH'te, DLL yolu doğru mu kontrol edin.
 
-### 3.2. Miyo (Memory Bank okuma / indeksleme)
-- **Açıklama:** Miyo, notları/belgeleri yerel olarak indexler ve `miyo` CLI ile anlamsal (semantic) arama sunar. Memory Bank'a **okuma** erişimi bu yolla yapılır; **yazma** doğrudan `.md` dosyalarına yapılır.
-- **Kaynak:** https://miyo.md/ (masaüstü uygulama; `miyo` CLI ilk açılışta kurulur).
-- **Kurulum:** Miyo masaüstü uygulamasını indirin ve bir kez çalıştırın. Ayrı bir MCP konfigürasyonu **gerektirmez**.
-- **CLI çağrısı (tam yol):**
-  - Windows PowerShell: `& "$env:LOCALAPPDATA\Miyo\bin\miyo\miyo.exe"`
-  - Windows cmd: `"%LOCALAPPDATA%\Miyo\bin\miyo\miyo.exe"`
-  - macOS / Linux: `~/.miyo/bin/miyo`
-- **Yapılandırma:** Miyo uygulamasında projenizin kök klasörünü (veya `.project-docs/`) izlenecek klasör olarak ekleyin. `miyo folders` ile indeks durumunu doğrulayın.
-- **Kullanım:** `miyo search <sorgu>`, `miyo files`, `miyo folders`.
-- **Kurulum notu:** Miyo masaüstü uygulaması açıkken servis çalışır. "Cannot connect to Miyo service" hatası uygulamanın kapalı olduğunu gösterir. İkinci bir MCP bloğuna gerek yoktur.
-
-### 3.3. Stitch MCP
-- **Açıklama:** Tasarım-dan-koda (design-to-code) çalışması; design system / ekran oluşturma.
-- **Kaynak:** Stitch resmî MCP'si. Kurulum anında doğrulanır.
+### 3.2. Stitch MCP
+- **Açıklama:** Google Stitch (design-to-code); AI ile tasarım üretimi / ekran / tema; agent ile tasarım-dan-koda akışı. Kaynak tasarımlar https://stitch.withgoogle.com üzerinde oluşturulabilir.
+- **Kaynak:** Stitch resmî MCP (remote, `https://stitch.googleapis.com/mcp`) + https://stitch.google.com/docs/mcp/setup. Kurulum anında güncel dokümantasyon doğrulanır.
 - **Örnek MCP Konfigürasyonu (`.opencode/opencode.json`'a eklenecek):**
   ```json
   {
     "mcp": {
       "stitch": {
-        "command": "npx",
-        "args": ["-y", "@stitch-mcp/server"],
-        "env": {
-          "STITCH_API_KEY": ""
+        "type": "remote",
+        "url": "https://stitch.googleapis.com/mcp",
+        "enabled": true,
+        "headers": {
+          "Accept": "application/json",
+          "X-Goog-Api-Key": "<STITCH_API_KEY>"
         }
       }
     }
   }
   ```
-- **Kurulum notu:** Stitch API key gerektirir. Kurulum anında Stitch dokümantasyonundan güncel paket adı ve komut doğrulanır.
+- **Kurulum notu:** Stitch API key **Stitch Settings → API Keys**'ten alınır (`X-Goog-Api-Key`; alternatif auth: OAuth `Authorization: Bearer <access-token>` + `X-Goog-User-Project`). API key kullanıcıya tek tek sorulur; secret repo'ya yazılmaz. `@stitch-mcp/server` **kit varsayılanı değildir**; `stitch-mcp` npm paketi community local sunucudur. Kitin varsayılanı official remote'tur.
+
+---
+
+## 4. Miyo (Memory Bank okuma / indeksleme) — **MCP DEĞİL**
+
+> Miyo, bir MCP sunucusu **değildir**; yerel masaüstü uygulaması + `miyo` CLI + `miyo-search` skill sürecidir. Bu bölüm **MCP Sunucuları**'ndan ayrı tutulur.
+
+- **Açıklama:** Miyo, notları/belgeleri ve kaydedilmiş yapay zeka sohbetlerini **yerel olarak** indeksler; `miyo` CLI ile anlamsal (semantic) arama sunar. Memory Bank'a **okuma** erişimi bu yolla yapılır; **yazma** doğrudan `.md` dosyalarına yapılır. İş bitiminde `.md` dosyaları güncellenir; Miyo indeksi izlenen klasörde bir sonraki taramada otomatik yenilenir.
+- **Kaynak:** https://miyo.md/
+- **Kurulum:** Miyo masaüstü uygulamasını indirin ve bir kez çalıştırın (ilk açılış `miyo` CLI'ını kurar). **Ayrı bir MCP konfigürasyonu gerektirmez.**
+- **CLI çağrısı (tam yol):**
+  - Windows PowerShell: `& "$env:LOCALAPPDATA\Miyo\bin\miyo\miyo.exe"`
+  - Windows cmd: `"%LOCALAPPDATA%\Miyo\bin\miyo\miyo.exe"`
+  - macOS / Linux: `~/.miyo/bin/miyo`
+- **Yapılandırma:** Miyo uygulamasında projenizin kök klasörünü (veya `.project-docs/`) izlenecek klasör olarak ekleyin. `miyo folders` ile `indexed_files` = `total_files`, `miyo search "<ProjeAdı>"` ile teyit edin.
+- **Kullanım:** `miyo search <sorgu>`, `miyo files`, `miyo folders`.
+- **Kurulum notu:** Miyo masaüstü uygulaması açıkken servis çalışır. "Cannot connect to Miyo service" hatası uygulamanın kapalı olduğunu gösterir; bu, "not yok" anlamına **gelmez**. `miyo mcp` komutu (mevcut sürümlerde) **deprecated**'dır; kullanmayın. `miyo-search` skill + `miyo` CLI + doğrudan `.md` yazımı kullanılır. Kit modülü: `miyo-integration`.
 
 ---
 
