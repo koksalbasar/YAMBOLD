@@ -41,6 +41,7 @@ Her işlem başlangıcında ve her yeni oturumda bu dokümanın talimatlarına g
 - Kurallar ve workflow: `.project-docs/10_rules/memory-bank.md`
 - Değişiklikler **doğrudan** `.project-docs/20_memory-bank/` `.md` dosyalarına yazılır; ardından `git add` + `git commit`. Miyo indeksi otomatik yenilenir.
 - Faz bazlı işlerde: her faz sonunda `CHECKPOINT.md` güncellenir (devir notu); tüm fazlar onaylandığında `CHECKPOINT.md` → `COMPLETED.md` dönüşümü yapılır.
+- `COMPLETED.md` olarak tamamlanan iş `archive` dizinine taşınır.
 
 ## 2b. Doğrulama Zorunluluğu (Verification Rule)
 

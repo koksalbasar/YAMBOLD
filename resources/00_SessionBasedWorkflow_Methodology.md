@@ -34,6 +34,7 @@ Bu metodoloji, büyük ve çok aşamalı işlerin **oturum bazlı fazlar halinde
 - Her oturumda ilgili fazı yürütür; uzman temsilcilere (specialist agents) görev dağıtır.
 - Her faz sonunda `CHECKPOINT.md`'yi günceller (devir notları).
 - İşin kapanışında `CHECKPOINT.md` → `COMPLETED.md` dönüşümünü yapar.
+- `COMPLETED.md` dönüşümü yapılan işi `archive\` dizinine taşır.
 
 ### 2.3. Uzman Temsilciler (Specialist Agents)
 - Fazın tipine göre görevlendirilir (kodlama → Fixer, tasarım → Designer, inceleme → Oracle, araştırma → Explorer/Librarian).
@@ -61,6 +62,8 @@ Adım 5  Sonraki Faz için Adım 4 tekrarlanır
 Adım 6  Tüm Fazlar Tamamlandı → Ortak Onay
    ↓
 Adım 7  CHECKPOINT.md → COMPLETED.md (final durum)
+   ↓
+Adım 8  COMPLETED.md olan iş dizini `archive\` dizinine taşındı
 ```
 
 ### Adım 0 — Yeni İş Talebi
@@ -99,6 +102,9 @@ Adım 7  CHECKPOINT.md → COMPLETED.md (final durum)
 ### Adım 7 — Kapanış (CHECKPOINT → COMPLETED)
 - Onay sonrası `CHECKPOINT.md`, dosya adı `COMPLETED.md` olacak şekilde son durumla güncellenir.
 - Bu, işin **resmi olarak tamamlandığının** kanıtıdır.
+
+### Adım 8 — Kapanış (CHECKPOINT → COMPLETED)
+- `COMPLETED.md` olarak işaretlenmiş iş otomatik olarak `archive` dizinine taşınır.
 
 ---
 
@@ -152,6 +158,7 @@ Her yeni oturum başlangıcında Orchestrator aşağıdaki kontrolü yapar:
 │   │       ├── ...
 │   │       ├── CHECKPOINT.md        # Aktif ilerleme / devir takibi
 │   │       └── COMPLETED.md         # (İş bittiğinde oluşur)
+│   │   └── archive/                 # Bitmiş işlerin arşiv yeri
 │   ├── 40_project/                  # Proje dokümanları (iş planları, toplantı notları, tasarım)
 │   └── 50_helpers/                  # Yardımcı rehberler / dönüşüm referansları
 └── (proje kodu)
@@ -211,6 +218,7 @@ Bu metodoloji, projenin kalıcı hafızasında şu şekilde referanslanır:
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
 | 1.0 | 2026-08-01 | İlk sürüm. Oturum bazlı faz yönetimi, CHECKPOINT → COMPLETED akışı, oturum başlangıç kontrolü ve taşınabilirlik kuralı tanımlandı. |
+| 1.1 | 2026-12-01 | `archive` dizin yapısı ve kuralları tanımlandı. |
 
 ---
 
@@ -220,7 +228,7 @@ Bu metodoloji, aşağıda adı ve imzası bulunan taraflarca incelenmiş, onayla
 
 | Rol | Ad | Tarih | Onay / İmza |
 |---|---|---|---|
-| Proje Sahibi | **Başar** | 01 / 08 / 2026 | ____________ |
-| Orchestrator (Lead Agent) | **Can** | 01 / 08 / 2026 | ____________ |
+| Proje Sahibi | **Başar** | 01 / 12 / 2026 | ____________ |
+| Orchestrator (Lead Agent) | **Can** | 01 / 12 / 2026 | ____________ |
 
 > **Taşınabilirlik notu:** Bu doküman başka bir projeye taşındığında, imza bloğu hedef projenin sahibi ve orchestrator'ına göre güncellenerek yeniden onaya sunulur.

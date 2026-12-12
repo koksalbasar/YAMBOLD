@@ -140,6 +140,7 @@ yeni-proje/
 │   ├── 30_ai-prompts/
 │   │   ├── istekler-listesi-sablon.md
 │   │   └── <is-konu-slug>/                # Gelecek görevler için
+│   │   └── archive/                      # Tamamlanmış görevler için
 │   ├── 40_project/                        # Proje dokümanları
 │   └── 50_helpers/                        # Yardımcılar
 └── (proje kodunuz)
@@ -199,5 +200,5 @@ Bu bir **şablon/kit deposudur** — doğrudan buraya PR atmak yerine, bu kiti k
 ---
 
 **Hazırlayan:** [koksalbasar](https://github.com/koksalbasar)  
-**Tarih:** 2026-10-28  
-**Sürüm:** 1.0
+**Tarih:** 2026-12-01  
+**Sürüm:** 1.1
